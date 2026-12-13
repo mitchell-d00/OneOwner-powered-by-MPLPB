@@ -1,0 +1,11 @@
+{
+  "baseline": "f8dd262075e778faeccf7b9e4ef342242825e78c",
+  "mechanism": "The shared run guard ignores actions while busy, but collection creation controls remained enabled during native chat restoration and turns. A user or browser journey could therefore click an apparently available action that performed no collection write.",
+  "first_controls": "6/8 passed; both busy-state control checks failed before implementation.",
+  "scope": "General collection-creation readiness at the product UI; original upstream engine and 2000-message acceptance remain unchanged.",
+  "sha256": {
+    "oneowner/chat.js": "c13af0611b54808d34cafcd20b59266c6eb6e5992ac80b05277c5c343b53a112",
+    "tests/browser_chat_busy_controls.py": "f5c05ecaebe640870a30b05bf07e3078da4816136673e6548c914669c531de57"
+  },
+  "first_setup_stop": "Default sandbox denied Chromium socket setup before UI execution; network-enabled execution allowed local mocked browser origin. All requests other than the intercepted origin were blocked."
+}
