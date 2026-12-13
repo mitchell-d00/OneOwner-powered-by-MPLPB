@@ -1,5 +1,21 @@
 # OneOwner
 
+## Start here and how this tool fits
+
+**Use this for:** Use an evidence workspace for your own documents. Independent browser application using a pinned Combined engine.
+
+**Start here:** [Open the browser site](https://mitchell-d00.github.io/OneOwner-powered-by-MPLPB/). Example: Open the tutorial, create a collection, then inspect a supported answer and its source.
+
+**Requires:** A browser for the bundled native workspace. Optional hosted AI/search features have separate service and credential requirements.
+
+**Relationship to Combined MPLPB:** A separate application consumes an unchanged, hash-pinned Combined engine. It has its own repository, UI, storage and deployment; using it does not require adopting the research workspace.
+
+[Combined MPLPB](https://github.com/mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages) · [This tool in Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/projects/oneowner-powered-by-mplpb/) · [Choose a tool by task](https://nabu-observation-index.games-inc-5395.chatgpt.site/tools/)
+
+Choose this entry with its own prerequisites, version and evidence. Catalog links
+do not make every feature a dependency of Combined or transfer test results
+between products.
+
 **One eligible current page owns a question: return its supported answer with evidence. Competing owners: ambiguous. No owner: refuse.**
 
 OneOwner is a polished, offline-first evidence workspace, powered by **Combined MPLPB**. It has its **own application page and GitHub repository**, separate from the Combined MPLPB research application.
