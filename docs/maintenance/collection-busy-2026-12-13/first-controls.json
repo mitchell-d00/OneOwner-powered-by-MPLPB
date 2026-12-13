@@ -1,0 +1,38 @@
+{
+  "scope": "Product busy-state UI controls using delayed fake API; not native-reader qualification",
+  "checks": [
+    {
+      "name": "collection_creation_is_disabled_during_resume",
+      "passed": false
+    },
+    {
+      "name": "collection_controls_reenable_after_resume",
+      "passed": true
+    },
+    {
+      "name": "creation_after_resume_calls_original_api_once",
+      "passed": true
+    },
+    {
+      "name": "collection_creation_is_disabled_during_native_turn",
+      "passed": false
+    },
+    {
+      "name": "blank_collection_name_does_not_call_api",
+      "passed": true
+    },
+    {
+      "name": "controls_reenable_after_validation_error",
+      "passed": true
+    },
+    {
+      "name": "fixture_reply_retains_unsupported_label",
+      "passed": true
+    },
+    {
+      "name": "no_external_network_requests",
+      "passed": true
+    }
+  ],
+  "outcome": "FAIL"
+}
