@@ -120,6 +120,11 @@ jobs:
           # original infrastructure synchronization was validated before packaging.
       - name: Install pinned Chromium automation
         run: python -m pip install 'playwright==1.58.0'
+      - name: Collection controls wait for chat restoration and native turns
+        run: >-
+          python product/tests/browser_chat_busy_controls.py
+          --browser-executable "$(command -v google-chrome)"
+          --output "$RUNNER_TEMP/oneowner-busy-controls/report.json"
       - name: Run independent OneOwner website journey from extracted archive
         run: >-
           python product/tests/browser_oneowner.py
@@ -190,6 +195,7 @@ jobs:
             ${{ runner.temp }}/oneowner-settings/
             ${{ runner.temp }}/oneowner-discovery/
             ${{ runner.temp }}/oneowner-hub-negative/
+            ${{ runner.temp }}/oneowner-busy-controls/
           if-no-files-found: warn
           retention-days: 30
 

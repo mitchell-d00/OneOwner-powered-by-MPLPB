@@ -433,6 +433,7 @@
       exportBtn.disabled=value || !session || session.startsWith('free:');
       deleteBtn.disabled=value || !session;
       input.disabled=value;
+      for(const control of build.querySelectorAll('input,button'))control.disabled=value;
       for(const b of log.querySelectorAll('button'))b.disabled=value;
       for(const b of tools.querySelectorAll('button'))b.disabled=value;
     }

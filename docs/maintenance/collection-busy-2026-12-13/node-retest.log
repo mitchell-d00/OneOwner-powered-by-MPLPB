@@ -1,0 +1,38 @@
+✔ supports only explicit engine returns with citation and hash (1.697904ms)
+✔ fail closed on support flag false, missing seal, and missing citation (0.221122ms)
+✔ ambiguity, refusal, and candidate never become answers (1.077892ms)
+✔ preserve unchanged trace including the engine exclusions (0.182114ms)
+✔ do not select withheld pages or override engine path validation (0.424018ms)
+✔ pasted source import is labelled as supplied and is not a fetch (0.785422ms)
+✔ errors fail rather than manufacturing answers (0.593132ms)
+✔ chat invokes original MPLPB API with no network by default and retains returned authority labels (0.585381ms)
+✔ chat rejects implicit network permission, invalid arguments and damaged transcripts (0.607324ms)
+✔ direct URL snapshots use only the original native source transport and retain provenance (0.847966ms)
+✔ source fetch fails closed and never upgrades incomplete native metadata (0.682687ms)
+✔ native numbered brainstorm choices submit the number and preserve native followups (2.698239ms)
+✔ search cards use native Wikipedia edition and never trust a result-supplied executable URL (0.597559ms)
+✔ AI requires per-call consent and ignores provider support claims and tools (1.294828ms)
+✔ AI and search failures do not manufacture a result (1.796693ms)
+✔ URL-free drafts remain unsealed, isolated by collection, and storage failure is explicit (0.728345ms)
+✔ guided lookup removes request boilerplate while retaining the supplied book clues (0.772733ms)
+✔ native restoration requires verified history, matching collection and turn references (6.956054ms)
+✔ product activity is persisted with all authority and tool claims removed (0.866403ms)
+✔ forking creates a distinct session boundary with a recorded, unloaded parent handoff (0.779692ms)
+✔ automation toggles freeze literal working excerpts and handoffs; notes remain explicit (1.905436ms)
+✔ deduped synchronization avoids repeat checkpoints; collections stay separate (0.499602ms)
+✔ corruption, quota, unsupported formats and limits fail without overwriting records (1.392245ms)
+✔ a successful native save survives a failed hub checkpoint and is recovered on resume (0.345059ms)
+✔ an explicit fork snapshots current references even while automatic handoffs are paused (0.446021ms)
+✔ resuming a product-only instance selects it for subsequent notes and navigation (0.519752ms)
+✔ onboarding is a lightweight product layer, not an answer engine (1.240275ms)
+✔ OneOwner preferences default to system theme and remain distinct from MPLPB preferences (1.893138ms)
+✔ malformed, oversized and invalid theme settings fail back to safe defaults (0.511349ms)
+✔ preference application affects only the product root (0.538309ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141.101011
