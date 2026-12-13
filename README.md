@@ -157,3 +157,7 @@ A polished UI cannot change the supported-answer grammar. An eligible retrieved 
 **Do not describe OneOwner as deployed or production-validated until the exact main-branch GitHub workflow and separate Pages deployment have succeeded.** Current acceptance and deferred items are documented in [ROADMAP](docs/ROADMAP.md), [architecture](docs/ARCHITECTURE.md) and [separate website and publishing rules](docs/PRODUCT_SITE.md).
 
 Combined MPLPB copyright, source licenses, and the original third-party attributions remain present in the packaged `desktop/` tree.
+
+## License
+
+Original project material is available under the [MIT License](LICENSE). Third-party material retains its own notices. See [license scope and retained grants](LICENSE_SCOPE.md).
