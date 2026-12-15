@@ -33,3 +33,7 @@ The background switch means best-effort periodic checks while the page is visibl
 ## Source/evidence handoff
 
 The [scoped source/evidence ZIP](oneowner-current-product-source-and-evidence.zip) contains implementation commit `db0034b1c001e59a35d59fb6b0e9305d9793f699`, excluding the previous generated root index. [Source bundle receipt](source-bundle.json) pins its CRC-verified inventory and member hashes. This is reproducible product source and local evidence, not a full qualified native-engine release. The pinned upstream is acquired through the documented build or exact-head CI.
+
+## API discovery publication correction
+
+Site preparation now verifies the standalone HTML, API discovery and AI-guide metadata against the same tested ZIP manifest and engine pin. It refuses mixed or replaced artifacts. The publisher also checks that main still names the validated source before synchronizing the generated page. Three focused artifact tests cover the valid packet, wrong/mixed pin/HTML and substituted discovery. Earlier source/evidence ZIP remains at its original implementation pin; this follow-up has its own commit.

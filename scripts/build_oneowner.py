@@ -123,6 +123,7 @@ def release_zip(engine, standalone, output):
             (base / 'assistant' / name).write_bytes((ROOT / 'assistant' / name).read_bytes())
         (base / 'ONEOWNER-API.json').write_bytes((ROOT / '.well-known/oneowner.json').read_bytes())
         (base / 'ONEOWNER-API.md').write_bytes((ROOT / 'docs/API.md').read_bytes())
+        (base / 'ONEOWNER-LLMS.txt').write_bytes((ROOT / 'llms.txt').read_bytes())
         (base / 'README-FIRST.md').write_text(
             'OneOwner — Powered by Combined MPLPB\n\n'
             '1. Standalone: open OneOwner.html in a supported browser (no server).\n'
