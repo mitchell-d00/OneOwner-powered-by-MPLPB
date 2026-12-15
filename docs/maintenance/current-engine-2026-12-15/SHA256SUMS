@@ -1,5 +1,5 @@
 ec208a9a962a50e7dbddc2f6d2aca5096da2559abe3761cdbb1b31cd7da77051  docs/maintenance/current-engine-2026-12-15/FREEZE.json
-80d4c9831717968ca6e393d5b8302db1ccc62b65cddb7f8ee9061b3be10466ca  docs/maintenance/current-engine-2026-12-15/REPORT.md
+f04c6b2701bbcc353daaa786943e1ad620f78c75d5a15220c26bd4a4c6deda37  docs/maintenance/current-engine-2026-12-15/REPORT.md
 07a57bec13ad9b96729065bb51b280d96768d16163b05dbebe2531555bd221e2  docs/maintenance/current-engine-2026-12-15/baseline-transfer-controls.log
 b6e2b998b6c3314777970dcb6d1888e97a634349a926ac455b957ccc2f2369e0  docs/maintenance/current-engine-2026-12-15/browser-capture.json
 4a57e1f1e0a41560236bbc241a512f4134ffcd07a6141c59af54c53ca5917b09  docs/maintenance/current-engine-2026-12-15/browser-chat.json
@@ -14,5 +14,6 @@ eba94b4138f464144daf51903bfd0319cbe5a0dba7aa8a8663b939ca3eb504f9  docs/maintenan
 1ae2398a0496a73cc9d35eb2ebaafdd5ea704e168bf502da340326cf3195bdcb  docs/maintenance/current-engine-2026-12-15/oneowner-current-product-source-and-evidence.zip
 e85776fe2d67a2e9edd66342105b22f0331aca10412178e2d875f77b83efa24a  docs/maintenance/current-engine-2026-12-15/python-final-tests.log
 2bd2b425747f857da89970684f561ca062539068e08e18f18cb3480a9df51e1a  docs/maintenance/current-engine-2026-12-15/python-network-enabled-tests.log
+78de3f3b15d4db9ea052a630de5f18ce7898e8b54b940aee1b75cd9b4cb5d389  docs/maintenance/current-engine-2026-12-15/python-site-artifact-tests.log
 0b840311d416c9594d6d9b8b3ef4e9674c078457bccb14207903ce8f7382257e  docs/maintenance/current-engine-2026-12-15/python-tests.log
 2502e18aecd790d58ad33df8ba30f4a5c010cd812b66660f6ea1cc6446b8188b  docs/maintenance/current-engine-2026-12-15/source-bundle.json
