@@ -57,6 +57,9 @@ jobs:
           # Existing branch-based Pages must NEVER build the README instead of OneOwner.
           # Store the exact tested application bytes in the repo root as MPLPB does.
           cp site/index.html source/index.html
+          mkdir -p site/.well-known
+          cp source/.well-known/oneowner.json site/.well-known/oneowner.json
+          cp source/llms.txt site/llms.txt
           grep -q 'OneOwner dedicated page: original engine unchanged' source/index.html
           touch source/.nojekyll
           git -C source config user.name 'github-actions[bot]'

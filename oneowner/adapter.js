@@ -123,6 +123,16 @@
         return saved;
       },
       async createCollection(name) { return unwrap(await api.createCollection(name), 'Create collection'); },
+      async exportCollection(corpus) {
+        if (typeof api.exportCollection !== 'function') throw Error('Native collection backup unavailable.');
+        if (typeof corpus !== 'string' || !/^mind-.+/.test(corpus)) throw Error('Choose your saved source collection. Bundled examples cannot be backed up.');
+        return unwrap(await api.exportCollection({corpus}), 'Collection backup');
+      },
+      async restoreCollection(backup) {
+        if (typeof api.restoreCollection !== 'function') throw Error('Native collection restore unavailable.');
+        if (!backup || Array.isArray(backup) || backup.schema !== 'mplpb-source-collection-backup-v1' || typeof backup.content !== 'object' || !backup.content || typeof backup.sha256 !== 'string') throw Error('Choose an original MPLPB v1 source-collection backup.');
+        return unwrap(await api.restoreCollection(backup), 'Collection restore');
+      },
       async importSource({ corpus, title, url, text }) {
         if (!corpus || !String(corpus).startsWith('mind-')) throw new Error('Select a user-created collection.');
         if (!title || !String(title).trim()) throw new Error('Enter a source title.');

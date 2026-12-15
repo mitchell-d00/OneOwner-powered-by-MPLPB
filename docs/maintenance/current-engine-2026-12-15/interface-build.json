@@ -1,0 +1,7 @@
+{
+  "input_sha256": "d805897fdb7c8a764947b1f545f876427e180cdbb6f5114eb1354e968dfa5ec2",
+  "output_sha256": "52579b9b476b41168a79a77f14f1cde54726564c3c217c89df9e7dfade8fa940",
+  "output_size": 40748454,
+  "upstream_commit": "878341967a86c9cc7d46718d821c7f752886c57c",
+  "destination": "dist/OneOwner.html"
+}

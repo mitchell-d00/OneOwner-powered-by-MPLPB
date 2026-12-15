@@ -1,0 +1,107 @@
+{
+  "schema": "oneowner-current-product-v1",
+  "artifact_sha256": "384321fb6181b6f4b32765b5770ed33f8d4ddbd34cf9eb9d96a0d9dffff0b4cf",
+  "expected_engine": "878341967a86c9cc7d46718d821c7f752886c57c",
+  "checks": [
+    {
+      "name": "current_reviewed_engine_exposed",
+      "passed": true
+    },
+    {
+      "name": "polling_initially_off",
+      "passed": true
+    },
+    {
+      "name": "backup_navigation",
+      "passed": true
+    },
+    {
+      "name": "ai_navigation",
+      "passed": true
+    },
+    {
+      "name": "updates_navigation",
+      "passed": true
+    },
+    {
+      "name": "current_native_cited_answer",
+      "passed": true
+    },
+    {
+      "name": "six_standard_AI_guides_named",
+      "passed": true
+    },
+    {
+      "name": "guide_is_unverified_and_user_controlled",
+      "passed": true
+    },
+    {
+      "name": "AI_handoff_does_not_bypass_external_delivery_hold",
+      "passed": true
+    },
+    {
+      "name": "plain_text_guide_download",
+      "passed": true
+    },
+    {
+      "name": "native_backup_download",
+      "passed": true
+    },
+    {
+      "name": "backup_excludes_global_chat_and_hub",
+      "passed": true
+    },
+    {
+      "name": "damaged_backup_does_not_create_collection",
+      "passed": true
+    },
+    {
+      "name": "fresh_browser_restore_preserves_cited_answer",
+      "passed": true
+    },
+    {
+      "name": "existing_collection_collision_refused",
+      "passed": true
+    },
+    {
+      "name": "restored_collection_survives_reload",
+      "passed": true
+    },
+    {
+      "name": "public_update_check_has_no_private_payload",
+      "passed": true
+    },
+    {
+      "name": "update_check_does_not_replace_engine",
+      "passed": true
+    },
+    {
+      "name": "failed_check_retains_dated_last_success",
+      "passed": true
+    },
+    {
+      "name": "touch_width_390",
+      "passed": true
+    },
+    {
+      "name": "touch_width_768",
+      "passed": true
+    },
+    {
+      "name": "touch_width_1024",
+      "passed": true
+    },
+    {
+      "name": "default_operation_has_no_unexpected_network",
+      "passed": true
+    },
+    {
+      "name": "no_browser_errors",
+      "passed": true
+    }
+  ],
+  "unexpected_network": [],
+  "page_errors": [],
+  "result": "PASS",
+  "scope": "Developer-authored real Chromium/WASM checks; GitHub update replies are synthetic, not a live provider or independent usability study."
+}

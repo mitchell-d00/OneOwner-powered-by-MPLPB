@@ -1,0 +1,121 @@
+{
+  "schema": "oneowner-native-chat-browser-v1",
+  "artifact_sha256": "384321fb6181b6f4b32765b5770ed33f8d4ddbd34cf9eb9d96a0d9dffff0b4cf",
+  "checks": [
+    {
+      "name": "native_MPLPB_chat_API_available",
+      "passed": true
+    },
+    {
+      "name": "chat_is_first_class_navigation",
+      "passed": true
+    },
+    {
+      "name": "research_recipes_memories_facts_are_discoverable",
+      "passed": true
+    },
+    {
+      "name": "chat_input_and_send_button_are_mounted",
+      "passed": true
+    },
+    {
+      "name": "network_defaults_off",
+      "passed": true
+    },
+    {
+      "name": "original_chat_support_kind_visible",
+      "passed": true
+    },
+    {
+      "name": "native_remember_updates_visible_notes",
+      "passed": true
+    },
+    {
+      "name": "native_saved_session_ID_is_not_a_UI_fake",
+      "passed": true
+    },
+    {
+      "name": "native_session_chain_valid",
+      "passed": true
+    },
+    {
+      "name": "followup_keeps_same_native_session",
+      "passed": true
+    },
+    {
+      "name": "chat_notes_retained_after_followup",
+      "passed": true
+    },
+    {
+      "name": "followup_recorded_in_intact_native_hash_chain",
+      "passed": true
+    },
+    {
+      "name": "native_refusal_never_promoted_to_cited_answer",
+      "passed": true
+    },
+    {
+      "name": "online_consent_resets_after_one_message",
+      "passed": true
+    },
+    {
+      "name": "no_unprompted_remote_access",
+      "passed": true
+    },
+    {
+      "name": "export_is_user_initiated_verified_transcript",
+      "passed": true
+    },
+    {
+      "name": "persisted_conversation_resumes_after_browser_reload",
+      "passed": true
+    },
+    {
+      "name": "casual_chat_does_not_promote_unsupported_claims",
+      "passed": true
+    },
+    {
+      "name": "new_user_collection_selected",
+      "passed": true
+    },
+    {
+      "name": "new_collection_does_not_reuse_old_session",
+      "passed": true
+    },
+    {
+      "name": "built_in_MPLPB_guide_available",
+      "passed": true
+    },
+    {
+      "name": "responsive_no_horizontal_scroll_390",
+      "passed": true
+    },
+    {
+      "name": "responsive_no_horizontal_scroll_768",
+      "passed": true
+    },
+    {
+      "name": "responsive_no_horizontal_scroll_1280",
+      "passed": true
+    },
+    {
+      "name": "no_browser_script_errors",
+      "passed": true
+    },
+    {
+      "name": "all_default_dialogue_local",
+      "passed": true
+    }
+  ],
+  "browser_errors": [],
+  "unexpected_network": [],
+  "human_validation": false,
+  "outcome": "PASS",
+  "limitations": [
+    "Developer-authored synthetic journey is not independent human usability research",
+    "Saved notes are not ledger pages; conversation and source support have different authority"
+  ],
+  "chromium": "156.0.8078.79",
+  "checks_passed": 26,
+  "checks_total": 26
+}

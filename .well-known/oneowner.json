@@ -1,0 +1,39 @@
+{
+  "schema": "oneowner-api-v1",
+  "product": "OneOwner",
+  "purpose": "Everyday user-directed information collection, organization and source-supported questions; UI or AI-guided operation.",
+  "entry": "https://mitchell-d00.github.io/OneOwner-powered-by-MPLPB/",
+  "upstream": {
+    "repository": "mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages",
+    "commit": "878341967a86c9cc7d46718d821c7f752886c57c"
+  },
+  "browser_object": "window.OneOwner",
+  "documentation": "https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB/blob/main/docs/API.md",
+  "standard_chat_clients": "Copy/download instructions and explicitly selected context through Use with your AI and Hub. No automatic remote browser access.",
+  "update_check": {
+    "source": "https://api.github.com/repos/mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages/commits/main",
+    "read_only": true,
+    "poll_interval_ms": 300000,
+    "default_enabled": false,
+    "auto_install": false
+  },
+  "authority": "The original native engine validates evidence, source delivery and writes. AI suggestions and handoffs remain unverified.",
+  "methods": [
+    "ready",
+    "info",
+    "collections",
+    "ask",
+    "chat",
+    "pages",
+    "readPage",
+    "createCollection",
+    "importSource",
+    "exportCollection",
+    "restoreCollection",
+    "handoff",
+    "guide",
+    "checkUpdates",
+    "updateStatus",
+    "watchUpdates"
+  ]
+}
