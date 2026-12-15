@@ -1,0 +1,212 @@
+{
+  "source_head": "9829047b4d837371ce8bd4f32300243a3992df26",
+  "workflow_run": 49539799922,
+  "engine_pin": "878341967a86c9cc7d46718d821c7f752886c57c",
+  "scope": "Prior-head step observations before final UI-oracle/fast-workflow correction; not a full product qualification.",
+  "jobs": [
+    {
+      "name": "product-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fail-closed OneOwner adapter / build tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "archive-first",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout product candidate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout exact reviewed research revision",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Confirm pinned engine revision before any tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run full original Python, validation and kill-test suites",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run original JavaScript and browser-transport tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Obtain the upstream pinned Pyodide core",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build original WASM runtime through the original builder",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise unchanged original Python/WebAssembly engine",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build product ZIP with SHA-256 file manifest",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Extract product archive and retest the exact archive contents",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Install pinned Chromium automation",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Collection controls wait for chat restoration and native turns",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Run independent OneOwner website journey from extracted archive",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Run synthetic first-time user journeys on packaged OneOwner and original engine",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Synthetic novice chat journey with real persisted MPLPB engine",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Beginner and advanced learning journey with offline native MPLPB chat",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Chromium link snapshot with original CORS capture and seal pipeline",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Chromium user settings, theme persistence and ledger authority check",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Native guided choices, inline search and optional AI negative probes",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Hub storage failures, handoff boundaries and native recovery in WASM",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Current engine, source transfer, public API and AI-guided project boundaries",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Preserve ZIP and candidate evidence (not deployed-site evidence)",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Checkout exact reviewed research revision",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Checkout product candidate",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ]
+}
