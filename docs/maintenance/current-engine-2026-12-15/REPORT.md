@@ -37,3 +37,5 @@ The [scoped source/evidence ZIP](oneowner-current-product-source-and-evidence.zi
 ## API discovery publication correction
 
 Site preparation now verifies the standalone HTML, API discovery and AI-guide metadata against the same tested ZIP manifest and engine pin. It refuses mixed or replaced artifacts. The publisher also checks that main still names the validated source before synchronizing the generated page. Three focused artifact tests cover the valid packet, wrong/mixed pin/HTML and substituted discovery. Earlier source/evidence ZIP remains at its original implementation pin; this follow-up has its own commit.
+
+PR validation now explicitly checks out the product head SHA for product, archive and Hub jobs, matching the exact-head source reported in the handoff. The source/evidence v2 ZIP retains its own original source pin; this workflow-only successor is independently committed. Python qualification is now 14/14 including the three artifact-publication controls; the earlier 11-test results remain unchanged.
