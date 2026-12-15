@@ -1,0 +1,19 @@
+{
+  "schema": "oneowner-engine-refresh-v1",
+  "baseline_product": "84fbcf2005d6349c5ffb88243afc79e8551fb5cb",
+  "previous_engine": "acf7800a5f8320ec29ee957d002eaaba8ed4e816",
+  "proposed_engine": "878341967a86c9cc7d46718d821c7f752886c57c",
+  "controls_sha256": "764e975e94339cb1f2a55efde0b95269743547e6dd0e4386cd92a68930407792",
+  "before_result": "0/3: native backup/restore adapter methods absent",
+  "scope": [
+    "Pin current unchanged upstream; preserve strict authority and optional network defaults.",
+    "Expose native source-collection backup/validated non-overwriting restore with explicit export scopes.",
+    "Promote OneOwner as everyday collection/organization product and link Nabu."
+  ],
+  "constraints": [
+    "No native engine modifications.",
+    "No invented source URLs or replacement ledger.",
+    "Private notes/hub/chat exports remain distinct from source-collection backup.",
+    "Use independent OneOwner publishing pipeline."
+  ]
+}

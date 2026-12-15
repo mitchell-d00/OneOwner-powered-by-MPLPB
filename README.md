@@ -2,14 +2,24 @@
 
 **One eligible current page owns a question: return its supported answer with evidence. Competing owners: ambiguous. No owner: refuse.**
 
-OneOwner is a polished, offline-first evidence workspace, powered by **Combined MPLPB**. It has its **own application page and GitHub repository**, separate from the Combined MPLPB research application.
+OneOwner is the **everyday workspace powered by Combined MPLPB** for anyone collecting, organizing, revising and using information: sources, notes, recipes, research and reference collections. Work directly in its UI, or let your usual AI guide the OneOwner project you build. You do not need to learn the research cast or run a language model.
+
+[Open OneOwner](https://mitchell-d00.github.io/OneOwner-powered-by-MPLPB/) · [Use your AI or the API](docs/API.md) · [Find related tools in Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/)
+
+OneOwner has its own application and deployment. The current-engine candidate is pinned below; its exact archive/browser checks must pass before that upgrade is called deployed.
 
 - **OneOwner product repository:** https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB
 - **OneOwner independent website (after successful deployment):** https://mitchell-d00.github.io/OneOwner-powered-by-MPLPB/
 - **Unchanged MPLPB research application:** https://mitchell-d00.github.io/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages/
-- **Pinned engine revision:** `acf7800a5f8320ec29ee957d002eaaba8ed4e816`
+- **Pinned engine revision:** `878341967a86c9cc7d46718d821c7f752886c57c`
 
 The two websites do not redirect to each other and use separate GitHub Pages deployments. OneOwner's build consumes a **read-only, hash-pinned checkout** of the research engine; it **does not commit to or deploy the research repository**.
+
+## Your UI or your AI as a guide
+
+**Use with your AI** provides copy/download instructions for ChatGPT, Grok, Copilot, Meta AI, Claude, Gemini or another assistant. You choose the context to paste or upload. Native external-delivery rules apply to source packets; the guide and Hub working-note handoffs are separate. AI suggestions remain unverified until MPLPB checks source support. Ordinary chat apps do not automatically gain access to your browser records.
+
+**Updates & API** documents `window.OneOwner` v1, shows the active pinned engine and offers manual or opt-in five-minute public upstream checks while the app is visible. Checks send no workspace data and never install or execute an untested revision. [API setup and boundaries](docs/API.md) · [Machine discovery](.well-known/oneowner.json).
 
 ## Conversation, discovery and optional AI
 
@@ -57,7 +67,7 @@ The other product views remain **Explore pages**, **Add or revise**, **History**
 
 Optional Wikipedia lookup in Chat uses native MPLPB commands such as `search Cat`. The **Allow Wikipedia lookup** switch is off by default and resets after each message. Permission applies only to that one chat call. The browser API does not expose the optional general-web crawler. Unhosted local documents still require a real HTTPS source URL in the current browser import API; original CLI authoring is available in the packaged desktop tree.
 
-All chat and collection data uses the original local persistence. OneOwner indexes recently used session IDs per collection locally; it never silently replaces source pages or confuses conversation history with ledger lineage. Exports back up **chat transcripts only**, not entire source collections. Deleting a conversation does not delete source pages. No language model is required.
+All chat and collection data uses the original local persistence. OneOwner indexes recently used session IDs per collection locally; it never silently replaces source pages or confuses conversation history with ledger lineage. Chat exports back up **chat transcripts only**. **Backup & restore** separately exports and validates one source collection, including original captures and revisions; Hub working notes/tasks/handoffs have their own exports. Deleting a conversation does not delete source pages. No language model is required.
 
 
 ## OneOwner user settings
@@ -84,7 +94,7 @@ Once the standalone OneOwner runtime and a source collection are present in the 
 
 **Explore pages** now displays the retained text of a current eligible page as a readable local document, and offers **Chat about this page**, which pre-fills MPLPB's original exact-topic command. This is source inspection, not a supported answer or a new ownership algorithm.
 
-Browser storage is origin and profile specific, so changing the website origin, using a different browser or clearing website data can separate the user from their saved local records. Chat export contains a conversation transcript and does **not** back up an entire collection. The downloadable OneOwner ZIP is the option for carrying the full self-contained runtime.
+Browser storage is origin and profile specific, so changing the website origin, using a different browser or clearing website data can separate the user from their saved local records. Chat export contains a conversation transcript; use **Backup & restore** for one source collection, and Hub exports for its working notes and handoffs. The downloadable OneOwner ZIP is the option for carrying the full self-contained runtime.
 
 ### Testing usability, not inventing claims
 
@@ -125,7 +135,7 @@ Build only from the reviewed commit:
 ```bash
 git clone https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB.git
 git clone https://github.com/mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages.git combined-engine
-git -C combined-engine checkout acf7800a5f8320ec29ee957d002eaaba8ed4e816
+git -C combined-engine checkout 878341967a86c9cc7d46718d821c7f752886c57c
 (cd combined-engine && python3 -m unittest discover -s tests -q)
 (cd combined-engine && python3 tools/build_browser_runtime.py)
 python3 scripts/build_oneowner.py --engine combined-engine \

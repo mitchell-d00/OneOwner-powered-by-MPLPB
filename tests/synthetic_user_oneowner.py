@@ -123,7 +123,7 @@ def main():
                           all(page.locator('#oo-nav').get_by_role('button', name=name, exact=True).count()==1
                               for name in ['Overview','Chat','Ask · cited answers','Explore pages','Add or revise','History','About']))
                     check('plain_language_first_screen',
-                          'Know what your pages can prove.' in page.locator('#oo-screen').inner_text() and
+                          'Collect information. Make it useful.' in page.locator('#oo-screen').inner_text() and
                           'No eligible owner' in page.locator('#oo-screen').inner_text())
                     shot(page, '01-newcomer-overview')
                     report['scenarios'].append({

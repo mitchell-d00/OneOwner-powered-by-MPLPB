@@ -59,7 +59,7 @@ def main():
                 page = context.new_page()
                 page.goto(base + html.name, wait_until='domcontentloaded', timeout=90000)
                 page.locator('#oneowner-app').wait_for(timeout=90000)
-                page.get_by_text('Know what your pages can prove.').wait_for(timeout=90000)
+                page.get_by_text('Collect information. Make it useful.').wait_for(timeout=90000)
                 assert page.locator('#oneowner-launch').count() == 0, 'Old floating panel must be absent'
                 assert page.get_by_role('navigation').count() > 0, 'Product needs its own navigation'
                 shot(page, 'overview')

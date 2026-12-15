@@ -1,0 +1,4 @@
+{
+  "passed": false,
+  "error": "Optional helper HTML is stale; run python tools/build_ai_assets.py --embed-helper"
+}

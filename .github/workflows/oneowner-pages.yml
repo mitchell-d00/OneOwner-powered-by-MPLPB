@@ -33,23 +33,27 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: candidate
-      - name: Build OneOwner-only site root from tested bytes
-        shell: bash
-        run: |
-          set -euo pipefail
-          html="$(find candidate -type f -name OneOwner.html -print -quit)"
-          test -n "$html" && test -s "$html"
-          mkdir -p site
-          cp "$html" site/index.html
-          printf '%s\n' 'OneOwner - Powered by Combined MPLPB' > site/README.txt
-          touch site/.nojekyll
-          sha256sum site/index.html
       - name: Checkout OneOwner main for branch-based Pages compatibility
         uses: actions/checkout@v4
         with:
           ref: main
           path: source
           persist-credentials: true
+      - name: Build OneOwner-only site root from tested bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          html="$(find candidate -type f -name OneOwner.html -print -quit)"
+          test -n "$html" && test -s "$html"
+          archive="$(find candidate -type f -name OneOwner.zip -print -quit)"
+          test -n "$archive"
+          test "$(git -C source rev-parse HEAD)" = "${{ github.event.workflow_run.head_sha }}"
+          python source/scripts/verify_product_site.py --archive "$archive" --html "$html" \
+            --expected-engine "$(python -c "import json;print(json.load(open('source/upstream.lock.json'))['commit'])")" \
+            --output site
+          printf '%s\n' 'OneOwner - Powered by Combined MPLPB' > site/README.txt
+          touch site/.nojekyll
+          sha256sum site/index.html
       - name: Keep main/index.html synchronized with the validated application
         shell: bash
         run: |

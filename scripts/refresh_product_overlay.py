@@ -7,7 +7,7 @@ The embedded runtime and original script prefix are retained byte-for-byte.
 import argparse
 from pathlib import Path
 import re
-from build_oneowner import overlay, TAG
+from build_oneowner import overlay, TAG, CONTROLS_END
 
 
 def refresh(html):
@@ -18,7 +18,15 @@ def refresh(html):
     close=html.rfind('</script>')
     if close<start or not any(registration in html[:start] for registration in ('window.MPLPB=', 'globalThis.MPLPB=')):
         raise ValueError('Missing original engine script')
-    original=html[:start]+html[close:]
+    if CONTROLS_END in html:
+        if html.count(CONTROLS_END)!=1:
+            raise ValueError('Unexpected product end boundary')
+        end=html.index(CONTROLS_END,start)+len(CONTROLS_END)
+        if end>close:raise ValueError('Product controls extend outside engine script')
+    else:
+        # Older validated products appended controls after all native scripts.
+        end=close
+    original=html[:start]+html[end:]
     original,count=re.subn(re.escape(TAG)+r'\s*<style id="oneowner-style">[\s\S]*?</style>\s*','',original,count=1)
     if count!=1:
         raise ValueError('Missing product stylesheet')

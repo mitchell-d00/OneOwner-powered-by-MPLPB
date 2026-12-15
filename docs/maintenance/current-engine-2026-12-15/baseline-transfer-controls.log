@@ -1,0 +1,44 @@
+✖ collection backup delegates original bytes to the engine without copying conversation state (1.095343ms)
+✖ restore delegates the untouched backup and propagates native validation/collision refusal (0.281332ms)
+✖ missing native transfer API, bundled corpora and malformed input cannot gain a fallback writer (0.312729ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8.574135
+
+✖ failing tests:
+
+test at tests/collection-transfer.test.cjs:13:1
+✖ collection backup delegates original bytes to the engine without copying conversation state (1.095343ms)
+  TypeError: adapter.exportCollection is not a function
+      at TestContext.<anonymous> (/workspace/oneowner-current-product-20261214/tests/collection-transfer.test.cjs:14:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests/collection-transfer.test.cjs:17:1
+✖ restore delegates the untouched backup and propagates native validation/collision refusal (0.281332ms)
+  TypeError: adapter.restoreCollection is not a function
+      at TestContext.<anonymous> (/workspace/oneowner-current-product-20261214/tests/collection-transfer.test.cjs:18:65)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/collection-transfer.test.cjs:23:1
+✖ missing native transfer API, bundled corpora and malformed input cannot gain a fallback writer (0.312729ms)
+  TypeError: missing.adapter.exportCollection is not a function
+      at TestContext.<anonymous> (/workspace/oneowner-current-product-20261214/tests/collection-transfer.test.cjs:25:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

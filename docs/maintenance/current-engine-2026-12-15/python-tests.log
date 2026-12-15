@@ -1,0 +1,61 @@
+fatal: not a git repository (or any of the parent directories): .git
+======================================================================
+ERROR: test_no_provider_calls_for_bad_origin_bad_token_or_hostile_history (test_assistant.AssistantTests.test_no_provider_calls_for_bad_origin_bad_token_or_hostile_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/oneowner-current-product-20261214/tests/test_assistant.py", line 24, in setUp
+    self.server=ThreadingHTTPServer(('127.0.0.1',0),partial(service.Handler,config=self.config))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_rate_limits_and_provider_failure_are_explicit (test_assistant.AssistantTests.test_rate_limits_and_provider_failure_are_explicit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/oneowner-current-product-20261214/tests/test_assistant.py", line 24, in setUp
+    self.server=ThreadingHTTPServer(('127.0.0.1',0),partial(service.Handler,config=self.config))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_real_http_opt_in_boundary_and_unverified_output (test_assistant.AssistantTests.test_real_http_opt_in_boundary_and_unverified_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/oneowner-current-product-20261214/tests/test_assistant.py", line 24, in setUp
+    self.server=ThreadingHTTPServer(('127.0.0.1',0),partial(service.Handler,config=self.config))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_search_is_discovery_and_has_separate_provider (test_assistant.AssistantTests.test_search_is_discovery_and_has_separate_provider)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/oneowner-current-product-20261214/tests/test_assistant.py", line 24, in setUp
+    self.server=ThreadingHTTPServer(('127.0.0.1',0),partial(service.Handler,config=self.config))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.072s
+
+FAILED (errors=4)

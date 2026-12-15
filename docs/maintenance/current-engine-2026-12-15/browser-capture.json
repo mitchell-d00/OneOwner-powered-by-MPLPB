@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "name": "search_button_visible",
+      "passed": true
+    },
+    {
+      "name": "Google_only_opens_search",
+      "passed": true
+    },
+    {
+      "name": "title_suggested",
+      "passed": true
+    },
+    {
+      "name": "transport_is_native_fetch",
+      "passed": true
+    },
+    {
+      "name": "native_history_retained",
+      "passed": true
+    },
+    {
+      "name": "native_reader_supported",
+      "passed": true
+    },
+    {
+      "name": "successor_hash_changes",
+      "passed": true
+    },
+    {
+      "name": "original_versions_retained",
+      "passed": true
+    },
+    {
+      "name": "insecure_url_rejected",
+      "passed": true
+    },
+    {
+      "name": "no_unexpected_requests",
+      "passed": true
+    }
+  ],
+  "result": "PASS",
+  "synthetic_fetch_fixture": true,
+  "limitations": [
+    "Fixture CORS permits fetch. Many real websites do not.",
+    "Google search links are discovered manually; not scraped."
+  ],
+  "passed": 10,
+  "total": 10
+}

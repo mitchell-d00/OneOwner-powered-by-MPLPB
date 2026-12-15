@@ -66,3 +66,14 @@
 - [ ] Broader human usability testing, browser/device matrix and independent domain evaluation.
 
 An incomplete gate is not evidence of a pass. Hash-pinned source integrity is not truth validation. Never change the research repo to bypass a failed product build.
+
+## Current engine and everyday-product candidate · 15 December 2026
+
+- [x] Reviewed upstream pin updated to current Combined MPLPB `878341967a86c9cc7d46718d821c7f752886c57c`.
+- [x] Native source-collection backup and validated non-overwriting restore exposed in the product.
+- [x] Versioned page-local API, machine discovery and Use with your AI guide with explicit selected-context sharing.
+- [x] Manual/opt-in public upstream polling with a dated last observation and no automatic code installation.
+- [ ] Exact new-head full upstream/product archive, WASM/browser and 2,000-message checks must pass before integration.
+- [ ] Main validation, publication and separate live-site readback for this upgraded engine.
+
+These are candidate implementation markers, not a new claim that every historical roadmap gate passed on this pin.

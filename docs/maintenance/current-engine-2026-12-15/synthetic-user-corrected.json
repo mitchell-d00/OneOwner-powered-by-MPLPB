@@ -1,0 +1,170 @@
+{
+  "artifact_html_sha256": "52579b9b476b41168a79a77f14f1cde54726564c3c217c89df9e7dfade8fa940",
+  "browser_version": "156.0.8078.79",
+  "checks": [
+    {
+      "check": "independent_product_not_a_floating_research_panel",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "novice_can_identify_primary_tasks",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "plain_language_first_screen",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "collection_created_via_understandable_form",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "source_provenance_not_misrepresented",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "authorship_and_capture_transport_are_explained_without_opening_debug_trace",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "original_engine_was_not_rewritten",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "useful_policy_with_exception_is_answered",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "ui_matches_actual_engine_decision",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "clear_refusal_without_fabricated_citation",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "refusal_offers_understandable_next_steps",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "successor_updates_answer_and_changes_seal",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "old_page_no_longer_current",
+      "detail": "The original engine must reject a retired predecessor for current reading",
+      "passed": true
+    },
+    {
+      "check": "history_understandable_and_inspectable",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "retained_revisions_visible_without_raw_json",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "saved_collection_works_after_reload_fully_offline",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "competing_claims_do_not_produce_supported_answer",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "engine_reports_competing_evidence",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "responsive_no_horizontal_overflow_390",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "responsive_no_horizontal_overflow_768",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "responsive_no_horizontal_overflow_1280",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "plain_language_integrity_disclosure",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "no_outbound_requests",
+      "detail": "[]",
+      "passed": true
+    },
+    {
+      "check": "no_browser_js_errors",
+      "detail": "[]",
+      "passed": true
+    }
+  ],
+  "checks_passed": 24,
+  "checks_total": 24,
+  "human_validation": false,
+  "limitations": [
+    "Scripted personas and predetermined questions are not independent human participants",
+    "Findability and wording assertions are proxies, not an observed ease-of-use score",
+    "Synthetic source text and HTTPS example.org URLs are developer fixtures, not authenticated fetched documents",
+    "This run does not assess factual truth or unrestricted natural-language comprehension"
+  ],
+  "outcome": "PASS",
+  "page_errors": [],
+  "scenarios": [
+    {
+      "persona": "newcomer",
+      "result": "completed",
+      "task": "Find Ask, Add or revise, and understand that not every question gets an answer",
+      "ui_only": true
+    },
+    {
+      "engine_postconditions": "verified separately",
+      "persona": "policy_researcher",
+      "result": "completed",
+      "task": "Create collection, import policy with an exception, ask and verify evidence",
+      "ui_only": true
+    },
+    {
+      "engine_postconditions": "verified separately",
+      "persona": "policy_editor",
+      "result": "completed",
+      "task": "Revise the same policy; verify new source support and retained predecessor",
+      "ui_only": true
+    },
+    {
+      "engine_postconditions": "verified separately",
+      "persona": "source_auditor",
+      "result": "completed",
+      "task": "Detect contradictory current claims without silently picking one",
+      "ui_only": true
+    }
+  ],
+  "schema": "oneowner-synthetic-user-product-v1",
+  "synthetic_scenarios_completed": 4,
+  "synthetic_scenarios_target": 4,
+  "unexpected_outbound_urls": []
+}

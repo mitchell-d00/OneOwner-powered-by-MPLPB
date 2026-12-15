@@ -58,3 +58,9 @@ resume/fork, and explicit exports. Forking never clones a native session or gran
 permissions. Context supplied through a handoff is marked as an excerpt, not a full
 state reconstruction. See [HUB](HUB.md) for boundaries and the counted 2,000-message
 synthetic evaluation.
+
+## Current-engine integration and public product API
+
+The reviewed candidate pins Combined MPLPB at `878341967a86c9cc7d46718d821c7f752886c57c`. `window.OneOwner` v1 delegates native actions through the existing adapter. Source-collection export and restore invoke original native validation; no parallel backup writer is added. The selected-source AI packet rereads exactly one page under the native external-delivery profile and remains inspection-only with empty permissions. Hub working-note handoffs remain distinct.
+
+The update controller reads only the public GitHub repository revision. It has no source/text payload or credentials and never loads remote executable code. Polling is initially off and visibility-bound. The API and ordinary chat-client guide are documented in [API](API.md).

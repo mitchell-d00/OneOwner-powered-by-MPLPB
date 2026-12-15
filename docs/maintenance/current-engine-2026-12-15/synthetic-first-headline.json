@@ -1,0 +1,38 @@
+{
+  "artifact_html_sha256": "52579b9b476b41168a79a77f14f1cde54726564c3c217c89df9e7dfade8fa940",
+  "browser_version": "156.0.8078.79",
+  "checks": [
+    {
+      "check": "independent_product_not_a_floating_research_panel",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "novice_can_identify_primary_tasks",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "plain_language_first_screen",
+      "detail": "",
+      "passed": false
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 3,
+  "failure": "plain_language_first_screen",
+  "human_validation": false,
+  "limitations": [
+    "Scripted personas and predetermined questions are not independent human participants",
+    "Findability and wording assertions are proxies, not an observed ease-of-use score",
+    "Synthetic source text and HTTPS example.org URLs are developer fixtures, not authenticated fetched documents",
+    "This run does not assess factual truth or unrestricted natural-language comprehension"
+  ],
+  "outcome": "FAIL",
+  "page_errors": [],
+  "scenarios": [],
+  "schema": "oneowner-synthetic-user-product-v1",
+  "synthetic_scenarios_completed": 0,
+  "synthetic_scenarios_target": 4,
+  "unexpected_outbound_urls": []
+}

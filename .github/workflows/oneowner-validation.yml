@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,6 +34,8 @@ jobs:
           node --check oneowner/learn.js
           node --check oneowner/settings.js
           node --check oneowner/source-capture.js
+          node --check oneowner/updates.js
+          node --check oneowner/public-api.js
           node --check oneowner/app.js
           node --test tests/*.test.cjs
           python -m unittest discover -s tests -p 'test_*.py' -v
@@ -44,12 +48,13 @@ jobs:
       - name: Checkout product candidate
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: product
       - name: Checkout exact reviewed research revision
         uses: actions/checkout@v4
         with:
           repository: mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages
-          ref: acf7800a5f8320ec29ee957d002eaaba8ed4e816
+          ref: 878341967a86c9cc7d46718d821c7f752886c57c
           path: engine
       - uses: actions/setup-python@v5
         with:
@@ -61,6 +66,8 @@ jobs:
         run: |
           test "$(git -C engine rev-parse HEAD)" = "$(python -c "import json;print(json.load(open('product/upstream.lock.json'))['commit'])")"
           test -z "$(git -C engine diff --name-only HEAD)"
+      - name: Check product layout with the original native embedding oracle
+        run: python product/scripts/check_engine_overlay.py --engine engine --output "$RUNNER_TEMP/oneowner-overlay/report.json"
       - name: Run full original Python, validation and kill-test suites
         working-directory: engine
         run: |
@@ -179,6 +186,13 @@ jobs:
           --html extracted/OneOwner.html
           --browser-executable "$(command -v google-chrome)"
           --output "$RUNNER_TEMP/oneowner-hub-negative/report.json"
+      - name: Current engine, source transfer, public API and AI-guided project boundaries
+        run: >-
+          python product/tests/browser_current_product.py
+          --html extracted/OneOwner.html
+          --browser-executable "$(command -v google-chrome)"
+          --output "$RUNNER_TEMP/oneowner-current-product/report.json"
+          --screenshots "$RUNNER_TEMP/oneowner-current-product/screenshots"
       - name: Preserve ZIP and candidate evidence (not deployed-site evidence)
         if: always()
         uses: actions/upload-artifact@v4
@@ -196,6 +210,8 @@ jobs:
             ${{ runner.temp }}/oneowner-discovery/
             ${{ runner.temp }}/oneowner-hub-negative/
             ${{ runner.temp }}/oneowner-busy-controls/
+            ${{ runner.temp }}/oneowner-current-product/
+            ${{ runner.temp }}/oneowner-overlay/
           if-no-files-found: warn
           retention-days: 30
 
@@ -206,6 +222,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

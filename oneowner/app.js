@@ -37,6 +37,7 @@
     parent.appendChild(details);
     return details;
   };
+  let updateController;
   let api, screen = 'home', corpus = '', corpora = [], busy = false;
   let question = '', latestAnswer = null, pageCache = null, pageError = '';
   let chatController = null, chatDraft = '', chatInstance = null;
@@ -50,6 +51,9 @@
     ['library', 'Explore pages', 'files'],
     ['import', 'Add or revise', 'file-plus'],
     ['history', 'History', 'history'],
+    ['backup', 'Backup & restore', 'download'],
+    ['ai', 'Use with your AI', 'messages-square'],
+    ['updates', 'Updates & API', 'refresh-cw'],
     ['settings', 'Settings', 'settings'],
     ['about', 'About', 'shield-check']
   ];
@@ -254,17 +258,21 @@
     if (screen === 'history') renderHistory(parent);
     if (screen === 'settings') renderSettings(parent);
     if (screen === 'about') renderAbout(parent);
+    if (screen === 'backup') renderBackup(parent);
+    if (screen === 'ai') renderAI(parent);
+    if (screen === 'updates') renderUpdates(parent);
   }
   function renderHome(parent) {
     const hero = make('section', 'oo-hero');
     hero.appendChild(make('div', 'oo-glow'));
     paragraph(hero, 'THE LOCAL EVIDENCE WORKSPACE', 'oo-eyebrow');
-    hero.appendChild(make('h1', 'oo-hero-title', 'Know what your pages can prove.'));
-    paragraph(hero, 'Chat, keep notes, explore recipes and research, or build factual collections. Your saved pages remain the authority for evidence-based answers.', 'oo-hero-copy');
+    hero.appendChild(make('h1', 'oo-hero-title', 'Collect information. Make it useful.'));
+    paragraph(hero, 'Your everyday workspace for collecting and organizing sources, notes, recipes and research. Work here or use your usual AI as a guide. Check important answers against your saved pages.', 'oo-hero-copy');
     const actions = make('div', 'oo-actions');
     actions.append(button('Start chatting', () => switchTo('chat'), 'oo-btn oo-btn-light'));
     actions.append(button('Create a collection', () => switchTo('import'), 'oo-btn oo-btn-ghost-light'));
     actions.append(button('How OneOwner works', () => switchTo('learn'), 'oo-btn oo-btn-ghost-light'));
+    actions.append(button('Use with your AI', () => switchTo('ai'), 'oo-btn oo-btn-ghost-light'));
     hero.appendChild(actions); parent.appendChild(hero);
     const g = make('div', 'oo-three');
     const items = [
@@ -580,6 +588,65 @@
     parent.appendChild(toolbar);
     parent.appendChild(make('div')).id = 'oo-history-content';
   }
+  function downloadFile(name, value, type='application/json') {
+    const data=typeof value==='string'?value:JSON.stringify(value,null,2);
+    const url=URL.createObjectURL(new Blob([data],{type}));
+    const a=make('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  }
+  function renderBackup(parent) {
+    top(parent,'Your data','Backup & restore','Carry a source collection to another browser or device using the original MPLPB backup format.');
+    const c=card(parent,'');c.appendChild(make('h2','','Source pages and revisions'));
+    paragraph(c,'This download contains one saved source collection, its captures and retained revisions. Chat transcripts, Hub notes/tasks/handoffs, settings and credentials have separate exports. Restore validates the file and refuses an existing collection ID or name.');
+    const exportBtn=button('Download source collection',()=>action(async()=>{
+      const backup=await api.exportCollection(selected());downloadFile('OneOwner-'+selected()+'-sources.json',backup);
+      setNotice('Source collection downloaded. Export Chat and Hub separately if needed.','ok');
+    }),'oo-btn oo-btn-primary','oo-backup-download');exportBtn.disabled=!corpus.startsWith('mind-');c.appendChild(exportBtn);
+    const input=field('Choose source-collection backup','oo-backup-file','input');input.input.type='file';input.input.accept='.json,application/json';c.appendChild(input.holder);
+    c.appendChild(button('Restore source collection',()=>action(async()=>{
+      const file=input.input.files[0];if(!file)throw Error('Choose a source-collection backup file.');
+      if(file.size>24000000)throw Error('Backup exceeds the native 24 MB JSON limit.');
+      const result=await api.restoreCollection(JSON.parse(await file.text()));
+      latestAnswer=null;await refreshCollections(result.corpus);render();setNotice('Restored '+currentLabel()+'. Original pages and revisions were validated.','ok');
+    }),'oo-btn oo-btn-secondary','oo-backup-restore'));
+    paragraph(c,'A checksum checks the packaged bytes; it does not identify the author or establish factual truth.');
+    const actions=make('div','oo-actions');actions.append(button('Open Chat exports',()=>switchTo('chat'),'oo-btn oo-btn-secondary'),button('Open Hub exports',()=>switchTo('hub'),'oo-btn oo-btn-secondary'));c.appendChild(actions);
+  }
+  function renderAI(parent) {
+    top(parent,'Choose your guide','Use OneOwner with your AI','Use this workspace directly, or ask ChatGPT, Grok, Copilot, Meta AI, Claude, Gemini or another assistant to guide your project.');
+    const c=card(parent,'');c.appendChild(make('h2','','Start with your own goal'));
+    paragraph(c,'Download or copy the starter instructions, then paste or attach them in your usual AI app. Tell it what you want to collect or organize. Normal chat apps cannot automatically access this browser’s records; you choose what to share.');
+    const guide=field('Starter instructions','oo-ai-guide','textarea');guide.input.value=window.OneOwner.guide();guide.input.readOnly=true;c.appendChild(guide.holder);
+    const actions=make('div','oo-actions');
+    actions.append(button('Copy instructions',()=>action(async()=>{await navigator.clipboard.writeText(guide.input.value);setNotice('Instructions copied. Paste them into your chosen AI app.','ok');}),'oo-btn oo-btn-primary','oo-ai-copy'),button('Download instructions',()=>downloadFile('OneOwner-AI-guide.txt',guide.input.value,'text/plain'),'oo-btn oo-btn-secondary','oo-ai-guide-download'));c.appendChild(actions);
+    paragraph(c,'AI suggestions remain unverified. Use Ask · cited answers for a fresh native check. A handoff carries selected information, not permissions or hidden AI context.');
+    const shared=card(parent,'');shared.appendChild(make('h2','','Choose a source to share'));
+    paragraph(shared,'Only the page you select is included, under the native external-delivery policy. Review the downloaded file before attaching it to an AI service. Other pages, chats, Hub records and credentials are excluded.');
+    const selection=field('Saved source page','oo-ai-page','select');shared.appendChild(selection.holder);
+    action(async()=>{const pages=await api.pages(selected(),'external');if(!pages.some(x=>x.eligible)){const opt=make('option','','No pages eligible for external sharing');opt.value='';selection.input.appendChild(opt);}
+    for(const page of pages.filter(x=>x.eligible)){const opt=make('option','',page.title||page.path);opt.value=page.path;selection.input.appendChild(opt);}});
+    shared.appendChild(button('Download selected source for AI',()=>action(async()=>{const packet=await window.OneOwner.handoff({corpus:selected(),path:selection.input.value});downloadFile('OneOwner-selected-source.json',packet);setNotice('Selected source packet downloaded for your review. Nothing was sent to an AI provider.','ok');}),'oo-btn oo-btn-secondary','oo-ai-source-download'));
+    shared.appendChild(button('Export working notes from Hub',()=>switchTo('hub'),'oo-btn oo-btn-secondary'));
+  }
+  function renderUpdates(parent) {
+    top(parent,'Connections','Updates & API','Check the public MPLPB repository and use the versioned page-local OneOwner interface.');
+    const c=card(parent,'');c.appendChild(make('h2','','MPLPB update checks'));
+    paragraph(c,'Active engine: '+window.OneOwner.info().upstream.commit,'oo-mono');
+    paragraph(c,'A check sends a request to GitHub’s public repository API. It sends no collections, source text, chats, notes or credentials. Checks report repository revisions; adopting one requires a separately tested product build.');
+    const status=make('p','oo-muted');status.id='oo-updates-status';status.setAttribute('role','status');c.appendChild(status);
+    c.appendChild(button('Check for updates now',()=>updateController.check(),'oo-btn oo-btn-primary','oo-check-updates'));
+    const label=make('label','oo-check');const poll=make('input');poll.type='checkbox';poll.id='oo-watch-updates';poll.checked=updateController.snapshot().watch;poll.addEventListener('change',()=>{updateController.setWatch(poll.checked);if(poll.checked)updateController.check();});label.append(poll,document.createTextNode(' Check every five minutes while this app is visible'));c.appendChild(label);
+    paragraph(c,'Live checks are off initially. Browser suspension, rate limits or offline use can delay checks; the last successful result stays visible. This never installs or executes remote code.');
+    const developer=card(parent,'');developer.appendChild(make('h2','','OneOwner API v1'));
+    paragraph(developer,'In this page, window.OneOwner provides collections, cited Ask, native Chat, page inspection, import, source backup/restore, selected-source handoffs and update status. These calls keep the original engine’s validation and permission rules.');
+    const example=make('pre','oo-raw','await OneOwner.collections();\nawait OneOwner.ask("Your question", {corpus: "mind-your-collection"});\nOneOwner.info();');developer.appendChild(example);
+    for(const [title,url] of [['API setup and assistant guide','https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB/blob/main/docs/API.md'],['Explore the Nabu catalog','https://nabu-observation-index.games-inc-5395.chatgpt.site/']]){const link=make('a','oo-btn oo-btn-secondary',title);link.href=url;link.target='_blank';link.rel='noopener noreferrer';developer.appendChild(link);}
+    updateStatus();
+  }
+  function updateStatus(){
+    const target=$('oo-updates-status');if(!target||!updateController)return;const s=updateController.snapshot();
+    const labels={not_checked:'Not checked yet.',checking:'Checking public upstream…',current:'Active engine matches the current upstream revision.',revision_available:'A different upstream repository revision is available for review.',check_failed:'Update check unavailable: '+(s.error||'offline')};
+    target.textContent=(labels[s.status]||s.status)+(s.latest?' Last observed revision: '+s.latest+'.':'')+(s.lastSuccess?' Last successful check: '+s.lastSuccess+'.':'');
+  }
   function renderAbout(parent) {
     top(parent, 'Our operating promise', 'Trust the boundaries', 'OneOwner is a product experience powered by your pinned Combined MPLPB research.');
     const c = card(parent, '');
@@ -653,6 +720,10 @@
         if (!window.OneOwnerAdapter || !window.MPLPB) throw Error('The embedded MPLPB engine is unavailable. No fallback reader exists.');
         api = window.OneOwnerAdapter.create(window.MPLPB, window.OneOwnerSourceCapture);
         await api.ready();
+        updateController=window.OneOwnerUpdates.create(window.OneOwnerConfig,{fetch:window.fetch.bind(window),storage:storage(),onChange:updateStatus});
+        window.OneOwner=window.OneOwnerPublicAPI.create(api,updateController,window.OneOwnerConfig);
+        const poll=()=>{if(updateController.snapshot().watch&&!document.hidden)updateController.check();};
+        setInterval(poll,updateController.interval);document.addEventListener('visibilitychange',poll);window.addEventListener('online',poll);poll();
         await refreshCollections();
         render();
         setNotice('Ready. Questions and pages are handled locally by Combined MPLPB.', 'ok');

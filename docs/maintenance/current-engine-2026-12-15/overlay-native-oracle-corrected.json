@@ -1,0 +1,12 @@
+{
+  "upstream_commit": "878341967a86c9cc7d46718d821c7f752886c57c",
+  "oracle_sha256": "a51635e97562feea706144927b70fc0e51a5ee11cff0dc5d2bea587344458548",
+  "checks": {
+    "original_embedding_current": true,
+    "product_embedding_current": true,
+    "native_reembedding_idempotent": true,
+    "product_refresh_preserves_native_tail": true,
+    "changed_helper_rejected": true
+  },
+  "passed": true
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "oneowner-learn-usability-v1",
+  "artifact_sha256": "384321fb6181b6f4b32765b5770ed33f8d4ddbd34cf9eb9d96a0d9dffff0b4cf",
+  "checks": [
+    {
+      "name": "learn_navigation_visible",
+      "passed": true
+    },
+    {
+      "name": "saved_eligible_page_readable_offline_without_raw_json",
+      "passed": true
+    },
+    {
+      "name": "source_chat_uses_original_topic_command",
+      "passed": true
+    },
+    {
+      "name": "first_time_lesson_has_real_steps",
+      "passed": true
+    },
+    {
+      "name": "offline_guidance_is_explicit",
+      "passed": true
+    },
+    {
+      "name": "chat_vs_cited_ask_explained",
+      "passed": true
+    },
+    {
+      "name": "tutorial_routes_to_real_chat",
+      "passed": true
+    },
+    {
+      "name": "basic_chat_default",
+      "passed": true
+    },
+    {
+      "name": "native_mplpb_chat_available",
+      "passed": true
+    },
+    {
+      "name": "basic_reply_labels_original_engine",
+      "passed": true
+    },
+    {
+      "name": "advanced_mode_options_visible",
+      "passed": true
+    },
+    {
+      "name": "advanced_command_prefilled_not_auto_sent",
+      "passed": true
+    },
+    {
+      "name": "advanced_mode_uses_existing_native_conversation",
+      "passed": true
+    },
+    {
+      "name": "original_four_step_guide_starts",
+      "passed": true
+    },
+    {
+      "name": "offline_chats_with_embedded_engine",
+      "passed": true
+    },
+    {
+      "name": "strict_ask_explains_when_to_chat",
+      "passed": true
+    },
+    {
+      "name": "ask_to_chat_avoids_falsely_promoted_evidence",
+      "passed": true
+    },
+    {
+      "name": "mobile_guide_without_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "name": "no_unexpected_network",
+      "passed": true
+    },
+    {
+      "name": "no_browser_js_errors",
+      "passed": true
+    }
+  ],
+  "network_requests": [],
+  "browser_errors": [],
+  "human_validated": false,
+  "result": "PASS",
+  "limitations": [
+    "Scripted browser acceptance is not human usability research",
+    "Offline mode tests the already-loaded runtime, not an initial cold offline visit",
+    "Browser source captures require internet/CORS; saved records belong to the browser origin"
+  ],
+  "passed": 20,
+  "total": 20
+}
