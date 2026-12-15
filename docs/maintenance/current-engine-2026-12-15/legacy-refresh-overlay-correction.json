@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "old_sha256": "52579b9b476b41168a79a77f14f1cde54726564c3c217c89df9e7dfade8fa940",
+  "new_sha256": "e0d765963db515eb4f1e6c0d3fbaaac18b86d2f8c08deca90ab553d40af0b56f",
+  "legacy_refresh_matches_clean_native_build": true
+}

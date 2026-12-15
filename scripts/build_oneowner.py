@@ -15,6 +15,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = json.loads((ROOT / 'upstream.lock.json').read_text(encoding='utf-8'))
 TAG = '<!-- OneOwner dedicated page: original engine unchanged -->'
+CONTROLS_END = '\n/* end oneowner-controls */\n'
 
 
 def sha(raw):
@@ -62,6 +63,15 @@ def overlay(html):
     close = output.rfind('</script>')
     if close < output.rfind('<script>'):
         raise ValueError('The original engine script is not closed')
+    # The native builder owns its optional helper tail. Insert before that
+    # managed region so its original currentness/idempotence oracle still holds.
+    native_tail = '// BEGIN OPTIONAL AI HELPER SCRIPT'
+    if native_tail in output:
+        if output.count(native_tail) != 1:
+            raise ValueError('Unexpected native helper boundary')
+        close = output.index(native_tail)
+        if not output.rfind('<script>') < close < output.rfind('</script>'):
+            raise ValueError('Native helper is outside the original engine script')
     extension = ('\n/* oneowner-adapter: CSP compatible */\n' + adapter +
                  '\n/* oneowner-capture: CSP compatible */\n' + capture +
                  '\n/* oneowner-discovery: CSP compatible */\n' + discovery +
@@ -73,7 +83,7 @@ def overlay(html):
                  '\n/* oneowner-updates: CSP compatible */\n' + updates +
                  '\n/* oneowner-public-api: CSP compatible */\n' + public_api +
                  '\nwindow.OneOwnerConfig=' + json.dumps({'product': 'OneOwner', 'upstream': {'repository': LOCK['repository'], 'commit': LOCK['commit']}, 'catalog': 'https://nabu-observation-index.games-inc-5395.chatgpt.site/'}, sort_keys=True).replace('<', '\\u003c') + ';\n' +
-                 '\n/* oneowner-app: CSP compatible */\n' + app + '\n')
+                 '\n/* oneowner-app: CSP compatible */\n' + app + '\n' + CONTROLS_END)
     output = output[:close] + extension + output[close:]
     output = output.replace('<title>MPLPB · The Local Ledger</title>',
                             '<title>OneOwner · Powered by Combined MPLPB</title>')

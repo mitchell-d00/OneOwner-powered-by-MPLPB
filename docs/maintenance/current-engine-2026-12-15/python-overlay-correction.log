@@ -1,0 +1,20 @@
+test_no_provider_calls_for_bad_origin_bad_token_or_hostile_history (test_assistant.AssistantTests.test_no_provider_calls_for_bad_origin_bad_token_or_hostile_history) ... ok
+test_rate_limits_and_provider_failure_are_explicit (test_assistant.AssistantTests.test_rate_limits_and_provider_failure_are_explicit) ... ok
+test_real_http_opt_in_boundary_and_unverified_output (test_assistant.AssistantTests.test_real_http_opt_in_boundary_and_unverified_output) ... ok
+test_search_is_discovery_and_has_separate_provider (test_assistant.AssistantTests.test_search_is_discovery_and_has_separate_provider) ... ok
+test_fast_overlay_retains_original_engine_and_rejects_unrecognized_input (test_build.BuildTests.test_fast_overlay_retains_original_engine_and_rejects_unrecognized_input) ... ok
+test_pinned_upstream_is_required (test_build.BuildTests.test_pinned_upstream_is_required) ... fatal: not a git repository (or any of the parent directories): .git
+ok
+test_product_is_full_page_and_deterministic (test_build.BuildTests.test_product_is_full_page_and_deterministic) ... ok
+test_source_shape_and_hash_fail_closed (test_build.BuildTests.test_source_shape_and_hash_fail_closed) ... ok
+test_wasm_bundle_and_original_script_shape_are_preserved (test_build.BuildTests.test_wasm_bundle_and_original_script_shape_are_preserved) ... ok
+test_exactly_2000_normalized_unique_messages_across_distinct_projects (test_hub_scenarios.ScenarioTests.test_exactly_2000_normalized_unique_messages_across_distinct_projects) ... ok
+test_non_overlapping_shards_cover_the_complete_dataset (test_hub_scenarios.ScenarioTests.test_non_overlapping_shards_cover_the_complete_dataset) ... ok
+test_exact_tested_html_and_metadata_publish_together (test_site_artifact.SiteArtifactTests.test_exact_tested_html_and_metadata_publish_together) ... ok
+test_mixed_html_and_wrong_reviewed_engine_cannot_publish (test_site_artifact.SiteArtifactTests.test_mixed_html_and_wrong_reviewed_engine_cannot_publish) ... ok
+test_replaced_discovery_is_not_trusted_even_with_plausible_pin (test_site_artifact.SiteArtifactTests.test_replaced_discovery_is_not_trusted_even_with_plausible_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.053s
+
+OK

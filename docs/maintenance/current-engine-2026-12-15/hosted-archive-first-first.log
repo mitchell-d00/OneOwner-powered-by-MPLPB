@@ -1,0 +1,996 @@
+﻿2026-12-15T12:40:07.2982978Z Current runner version: '2.338.2'
+2026-12-15T12:40:07.3009022Z ##[group]Runner Image Provisioner
+2026-12-15T12:40:07.3010338Z Hosted Compute Agent
+2026-12-15T12:40:07.3011044Z Version: 20261111.635
+2026-12-15T12:40:07.3011678Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T12:40:07.3012684Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T12:40:07.3013489Z Worker ID: {e07b5a39-5a13-4876-a4ba-5391f692432c}
+2026-12-15T12:40:07.3014185Z Region: eastus
+2026-12-15T12:40:07.3014842Z Cloud: Azure
+2026-12-15T12:40:07.3015380Z ##[endgroup]
+2026-12-15T12:40:07.3017127Z ##[group]Operating System
+2026-12-15T12:40:07.3017797Z Ubuntu
+2026-12-15T12:40:07.3018336Z 26.04.1
+2026-12-15T12:40:07.3018942Z LTS
+2026-12-15T12:40:07.3019451Z ##[endgroup]
+2026-12-15T12:40:07.3020144Z ##[group]Runner Image
+2026-12-15T12:40:07.3020798Z Image: ubuntu-26.04
+2026-12-15T12:40:07.3021348Z Version: 20261129.15.1
+2026-12-15T12:40:07.3022830Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-15T12:40:07.3024441Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-15T12:40:07.3025419Z ##[endgroup]
+2026-12-15T12:40:07.3026619Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T12:40:07.3028784Z Contents: read
+2026-12-15T12:40:07.3029390Z Metadata: read
+2026-12-15T12:40:07.3030076Z ##[endgroup]
+2026-12-15T12:40:07.3033844Z Secret source: Actions
+2026-12-15T12:40:07.3034983Z Cache mode: write
+2026-12-15T12:40:07.3036037Z Prepare workflow directory
+2026-12-15T12:40:07.3381146Z Prepare all required actions
+2026-12-15T12:40:07.3450805Z Getting action download info
+2026-12-15T12:40:07.6122225Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-15T12:40:07.7074752Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-15T12:40:07.7777175Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-15T12:40:07.8425346Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-15T12:40:08.0333702Z Complete job name: archive-first
+2026-12-15T12:40:08.1569462Z ##[group]Run actions/checkout@v4
+2026-12-15T12:40:08.1570460Z with:
+2026-12-15T12:40:08.1570956Z   ref: 4d89d7900a1374c02b96ead8a43b99dd79647822
+2026-12-15T12:40:08.1571572Z   path: product
+2026-12-15T12:40:08.1572116Z   repository: mitchell-d00/OneOwner-powered-by-MPLPB
+2026-12-15T12:40:08.1576286Z   token: ***
+2026-12-15T12:40:08.1576744Z   ssh-strict: true
+2026-12-15T12:40:08.1577198Z   ssh-user: git
+2026-12-15T12:40:08.1577653Z   persist-credentials: true
+2026-12-15T12:40:08.1578167Z   clean: true
+2026-12-15T12:40:08.1578639Z   sparse-checkout-cone-mode: true
+2026-12-15T12:40:08.1579200Z   fetch-depth: 1
+2026-12-15T12:40:08.1579671Z   fetch-tags: false
+2026-12-15T12:40:08.1580142Z   show-progress: true
+2026-12-15T12:40:08.1580606Z   lfs: false
+2026-12-15T12:40:08.1581031Z   submodules: false
+2026-12-15T12:40:08.1581528Z   set-safe-directory: true
+2026-12-15T12:40:08.1582058Z   allow-unsafe-pr-checkout: false
+2026-12-15T12:40:08.1582981Z ##[endgroup]
+2026-12-15T12:40:08.4256412Z Syncing repository: mitchell-d00/OneOwner-powered-by-MPLPB
+2026-12-15T12:40:08.4259496Z ##[group]Getting Git version info
+2026-12-15T12:40:08.4261163Z Working directory is '/home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/product'
+2026-12-15T12:40:08.4262904Z [command]/usr/bin/git version
+2026-12-15T12:40:08.4276657Z git version 2.56.1
+2026-12-15T12:40:08.4301947Z ##[endgroup]
+2026-12-15T12:40:08.4314816Z Temporarily overriding HOME='/home/runner/work/_temp/28d13b42-b7fb-44d2-be72-27d07fa06ad4' before making global git config changes
+2026-12-15T12:40:08.4317434Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T12:40:08.4319728Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/product
+2026-12-15T12:40:08.4391024Z ##[group]Initializing the repository
+2026-12-15T12:40:08.4397173Z [command]/usr/bin/git init /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/product
+2026-12-15T12:40:08.4501225Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T12:40:08.4503464Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T12:40:08.4505470Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T12:40:08.4507045Z hint: call:
+2026-12-15T12:40:08.4508090Z hint:
+2026-12-15T12:40:08.4509086Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T12:40:08.4510092Z hint:
+2026-12-15T12:40:08.4511032Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T12:40:08.4512804Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T12:40:08.4514179Z hint:
+2026-12-15T12:40:08.4514943Z hint: 	git branch -m <name>
+2026-12-15T12:40:08.4515974Z hint:
+2026-12-15T12:40:08.4517123Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T12:40:08.4519409Z Initialized empty Git repository in /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/product/.git/
+2026-12-15T12:40:08.4526857Z [command]/usr/bin/git remote add origin https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB
+2026-12-15T12:40:08.4593374Z ##[endgroup]
+2026-12-15T12:40:08.4594724Z ##[group]Disabling automatic garbage collection
+2026-12-15T12:40:08.4598508Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T12:40:08.4652834Z ##[endgroup]
+2026-12-15T12:40:08.4654177Z ##[group]Setting up auth
+2026-12-15T12:40:08.4664074Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T12:40:08.4711017Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T12:40:08.5247081Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T12:40:08.5295478Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T12:40:08.5587442Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T12:40:08.5625542Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T12:40:08.5901645Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T12:40:08.5945437Z ##[endgroup]
+2026-12-15T12:40:08.5946983Z ##[group]Fetching the repository
+2026-12-15T12:40:08.5957247Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 4d89d7900a1374c02b96ead8a43b99dd79647822
+2026-12-15T12:40:10.9495910Z From https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB
+2026-12-15T12:40:10.9496997Z  * branch            4d89d7900a1374c02b96ead8a43b99dd79647822 -> FETCH_HEAD
+2026-12-15T12:40:10.9501070Z ##[endgroup]
+2026-12-15T12:40:10.9501946Z ##[group]Determining the checkout info
+2026-12-15T12:40:10.9504062Z ##[endgroup]
+2026-12-15T12:40:10.9510008Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T12:40:10.9564054Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T12:40:10.9603834Z ##[group]Checking out the ref
+2026-12-15T12:40:10.9604611Z [command]/usr/bin/git checkout --progress --force 4d89d7900a1374c02b96ead8a43b99dd79647822
+2026-12-15T12:40:11.1413129Z Note: switching to '4d89d7900a1374c02b96ead8a43b99dd79647822'.
+2026-12-15T12:40:11.1414112Z 
+2026-12-15T12:40:11.1414510Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T12:40:11.1415814Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T12:40:11.1416649Z state without impacting any branches by switching back to a branch.
+2026-12-15T12:40:11.1417149Z 
+2026-12-15T12:40:11.1417517Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T12:40:11.1418296Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T12:40:11.1418734Z 
+2026-12-15T12:40:11.1418947Z   git switch -c <new-branch-name>
+2026-12-15T12:40:11.1419354Z 
+2026-12-15T12:40:11.1419644Z Or undo this operation with:
+2026-12-15T12:40:11.1420078Z 
+2026-12-15T12:40:11.1420358Z   git switch -
+2026-12-15T12:40:11.1420678Z 
+2026-12-15T12:40:11.1421158Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T12:40:11.1421919Z 
+2026-12-15T12:40:11.1422874Z HEAD is now at 4d89d79 Retain current source and corrected onboarding qualification packet
+2026-12-15T12:40:11.1428433Z ##[endgroup]
+2026-12-15T12:40:11.1502669Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T12:40:11.1525811Z 4d89d7900a1374c02b96ead8a43b99dd79647822
+2026-12-15T12:40:11.1830010Z ##[group]Run actions/checkout@v4
+2026-12-15T12:40:11.1830570Z with:
+2026-12-15T12:40:11.1831359Z   repository: mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages
+2026-12-15T12:40:11.1832264Z   ref: 878341967a86c9cc7d46718d821c7f752886c57c
+2026-12-15T12:40:11.1833052Z   path: engine
+2026-12-15T12:40:11.1836301Z   token: ***
+2026-12-15T12:40:11.1836799Z   ssh-strict: true
+2026-12-15T12:40:11.1837260Z   ssh-user: git
+2026-12-15T12:40:11.1837713Z   persist-credentials: true
+2026-12-15T12:40:11.1838199Z   clean: true
+2026-12-15T12:40:11.1838654Z   sparse-checkout-cone-mode: true
+2026-12-15T12:40:11.1839148Z   fetch-depth: 1
+2026-12-15T12:40:11.1839577Z   fetch-tags: false
+2026-12-15T12:40:11.1840014Z   show-progress: true
+2026-12-15T12:40:11.1840452Z   lfs: false
+2026-12-15T12:40:11.1840885Z   submodules: false
+2026-12-15T12:40:11.1841336Z   set-safe-directory: true
+2026-12-15T12:40:11.1841845Z   allow-unsafe-pr-checkout: false
+2026-12-15T12:40:11.1842379Z ##[endgroup]
+2026-12-15T12:40:11.2713898Z Syncing repository: mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages
+2026-12-15T12:40:11.2717340Z ##[group]Getting Git version info
+2026-12-15T12:40:11.2719573Z Working directory is '/home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine'
+2026-12-15T12:40:11.2764358Z [command]/usr/bin/git version
+2026-12-15T12:40:11.2815591Z git version 2.56.1
+2026-12-15T12:40:11.2843402Z ##[endgroup]
+2026-12-15T12:40:11.2856218Z Temporarily overriding HOME='/home/runner/work/_temp/1092209a-dfb9-47d1-8f1e-04d00329671d' before making global git config changes
+2026-12-15T12:40:11.2858361Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T12:40:11.2862293Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine
+2026-12-15T12:40:11.2898642Z ##[group]Initializing the repository
+2026-12-15T12:40:11.2904849Z [command]/usr/bin/git init /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine
+2026-12-15T12:40:11.2947688Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T12:40:11.2949365Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T12:40:11.2950962Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T12:40:11.2952326Z hint: call:
+2026-12-15T12:40:11.2953388Z hint:
+2026-12-15T12:40:11.2954490Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T12:40:11.2955686Z hint:
+2026-12-15T12:40:11.2956822Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T12:40:11.2958540Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T12:40:11.2960835Z hint:
+2026-12-15T12:40:11.2962007Z hint: 	git branch -m <name>
+2026-12-15T12:40:11.2963644Z hint:
+2026-12-15T12:40:11.2964978Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T12:40:11.2967115Z Initialized empty Git repository in /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine/.git/
+2026-12-15T12:40:11.2971471Z [command]/usr/bin/git remote add origin https://github.com/mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages
+2026-12-15T12:40:11.2997448Z ##[endgroup]
+2026-12-15T12:40:11.2998763Z ##[group]Disabling automatic garbage collection
+2026-12-15T12:40:11.3002773Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T12:40:11.3039086Z ##[endgroup]
+2026-12-15T12:40:11.3040444Z ##[group]Setting up auth
+2026-12-15T12:40:11.3046111Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T12:40:11.3082758Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T12:40:11.3462842Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T12:40:11.3503181Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T12:40:11.3919736Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T12:40:11.3955530Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T12:40:11.4230269Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T12:40:11.4269840Z ##[endgroup]
+2026-12-15T12:40:11.4270550Z ##[group]Fetching the repository
+2026-12-15T12:40:11.4280220Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 878341967a86c9cc7d46718d821c7f752886c57c
+2026-12-15T12:40:32.6500066Z From https://github.com/mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages
+2026-12-15T12:40:32.6501681Z  * branch              878341967a86c9cc7d46718d821c7f752886c57c -> FETCH_HEAD
+2026-12-15T12:40:32.6505500Z ##[endgroup]
+2026-12-15T12:40:32.6508891Z ##[group]Determining the checkout info
+2026-12-15T12:40:32.6509822Z ##[endgroup]
+2026-12-15T12:40:32.6517000Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T12:40:32.6564828Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T12:40:32.6603699Z ##[group]Checking out the ref
+2026-12-15T12:40:32.6608552Z [command]/usr/bin/git checkout --progress --force 878341967a86c9cc7d46718d821c7f752886c57c
+2026-12-15T12:40:33.7395962Z Updating files:  10% (8455/79465)
+2026-12-15T12:40:33.7726441Z Updating files:  11% (8742/79465)
+2026-12-15T12:40:33.8176490Z Updating files:  12% (9536/79465)
+2026-12-15T12:40:33.8503173Z Updating files:  13% (10331/79465)
+2026-12-15T12:40:33.8921379Z Updating files:  14% (11126/79465)
+2026-12-15T12:40:33.9235406Z Updating files:  15% (11920/79465)
+2026-12-15T12:40:33.9620316Z Updating files:  16% (12715/79465)
+2026-12-15T12:40:33.9954478Z Updating files:  17% (13510/79465)
+2026-12-15T12:40:34.0265902Z Updating files:  18% (14304/79465)
+2026-12-15T12:40:34.0654966Z Updating files:  19% (15099/79465)
+2026-12-15T12:40:34.1087540Z Updating files:  20% (15893/79465)
+2026-12-15T12:40:34.2409691Z Updating files:  21% (16688/79465)
+2026-12-15T12:40:34.6140804Z Updating files:  22% (17483/79465)
+2026-12-15T12:40:34.6941055Z Updating files:  23% (18277/79465)
+2026-12-15T12:40:34.7250019Z Updating files:  24% (19072/79465)
+2026-12-15T12:40:34.7252034Z Updating files:  25% (19867/79465)
+2026-12-15T12:40:34.7553785Z Updating files:  25% (19873/79465)
+2026-12-15T12:40:34.7875641Z Updating files:  26% (20661/79465)
+2026-12-15T12:40:34.8188342Z Updating files:  27% (21456/79465)
+2026-12-15T12:40:34.8575815Z Updating files:  28% (22251/79465)
+2026-12-15T12:40:34.9063561Z Updating files:  29% (23045/79465)
+2026-12-15T12:40:34.9464451Z Updating files:  30% (23840/79465)
+2026-12-15T12:40:34.9916030Z Updating files:  31% (24635/79465)
+2026-12-15T12:40:35.0281728Z Updating files:  32% (25429/79465)
+2026-12-15T12:40:35.0620039Z Updating files:  33% (26224/79465)
+2026-12-15T12:40:35.0937787Z Updating files:  34% (27019/79465)
+2026-12-15T12:40:35.1251710Z Updating files:  35% (27813/79465)
+2026-12-15T12:40:35.1699259Z Updating files:  36% (28608/79465)
+2026-12-15T12:40:35.2104923Z Updating files:  37% (29403/79465)
+2026-12-15T12:40:35.2515955Z Updating files:  38% (30197/79465)
+2026-12-15T12:40:35.2924951Z Updating files:  39% (30992/79465)
+2026-12-15T12:40:35.3325034Z Updating files:  40% (31786/79465)
+2026-12-15T12:40:35.3634045Z Updating files:  41% (32581/79465)
+2026-12-15T12:40:35.3962010Z Updating files:  42% (33376/79465)
+2026-12-15T12:40:35.4335091Z Updating files:  43% (34170/79465)
+2026-12-15T12:40:35.4683556Z Updating files:  44% (34965/79465)
+2026-12-15T12:40:35.5048244Z Updating files:  45% (35760/79465)
+2026-12-15T12:40:35.5680189Z Updating files:  46% (36554/79465)
+2026-12-15T12:40:35.6047091Z Updating files:  47% (37349/79465)
+2026-12-15T12:40:35.6422777Z Updating files:  48% (38144/79465)
+2026-12-15T12:40:35.6764592Z Updating files:  49% (38938/79465)
+2026-12-15T12:40:35.7116620Z Updating files:  50% (39733/79465)
+2026-12-15T12:40:35.7252892Z Updating files:  51% (40528/79465)
+2026-12-15T12:40:35.7467577Z Updating files:  51% (40814/79465)
+2026-12-15T12:40:35.7812989Z Updating files:  52% (41322/79465)
+2026-12-15T12:40:35.8176189Z Updating files:  53% (42117/79465)
+2026-12-15T12:40:35.8499650Z Updating files:  54% (42912/79465)
+2026-12-15T12:40:35.8810101Z Updating files:  55% (43706/79465)
+2026-12-15T12:40:35.9164160Z Updating files:  56% (44501/79465)
+2026-12-15T12:40:35.9616334Z Updating files:  57% (45296/79465)
+2026-12-15T12:40:35.9958429Z Updating files:  58% (46090/79465)
+2026-12-15T12:40:36.0279732Z Updating files:  59% (46885/79465)
+2026-12-15T12:40:36.0592909Z Updating files:  60% (47679/79465)
+2026-12-15T12:40:36.1428756Z Updating files:  61% (48474/79465)
+2026-12-15T12:40:36.2395547Z Updating files:  62% (49269/79465)
+2026-12-15T12:40:36.3353353Z Updating files:  63% (50063/79465)
+2026-12-15T12:40:36.3720295Z Updating files:  64% (50858/79465)
+2026-12-15T12:40:36.4050286Z Updating files:  65% (51653/79465)
+2026-12-15T12:40:36.4373787Z Updating files:  66% (52447/79465)
+2026-12-15T12:40:36.4696505Z Updating files:  67% (53242/79465)
+2026-12-15T12:40:36.5081305Z Updating files:  68% (54037/79465)
+2026-12-15T12:40:36.5506234Z Updating files:  69% (54831/79465)
+2026-12-15T12:40:36.6290646Z Updating files:  70% (55626/79465)
+2026-12-15T12:40:36.6627360Z Updating files:  71% (56421/79465)
+2026-12-15T12:40:36.7220446Z Updating files:  72% (57215/79465)
+2026-12-15T12:40:36.7254906Z Updating files:  73% (58010/79465)
+2026-12-15T12:40:36.7753549Z Updating files:  73% (58052/79465)
+2026-12-15T12:40:36.8109656Z Updating files:  74% (58805/79465)
+2026-12-15T12:40:36.8529768Z Updating files:  75% (59599/79465)
+2026-12-15T12:40:36.8965605Z Updating files:  76% (60394/79465)
+2026-12-15T12:40:37.0209334Z Updating files:  77% (61189/79465)
+2026-12-15T12:40:37.0659964Z Updating files:  78% (61983/79465)
+2026-12-15T12:40:37.1029292Z Updating files:  79% (62778/79465)
+2026-12-15T12:40:37.1412935Z Updating files:  80% (63572/79465)
+2026-12-15T12:40:37.1902737Z Updating files:  81% (64367/79465)
+2026-12-15T12:40:37.2365558Z Updating files:  82% (65162/79465)
+2026-12-15T12:40:37.2693527Z Updating files:  83% (65956/79465)
+2026-12-15T12:40:37.3021800Z Updating files:  84% (66751/79465)
+2026-12-15T12:40:37.3513771Z Updating files:  85% (67546/79465)
+2026-12-15T12:40:37.4854295Z Updating files:  86% (68340/79465)
+2026-12-15T12:40:37.8638188Z Updating files:  87% (69135/79465)
+2026-12-15T12:40:38.6231571Z Updating files:  87% (69495/79465)
+2026-12-15T12:40:38.8055952Z Updating files:  88% (69930/79465)
+2026-12-15T12:40:39.1865802Z Updating files:  88% (69963/79465)
+2026-12-15T12:40:39.3782178Z Updating files:  89% (70724/79465)
+2026-12-15T12:40:39.6149306Z Updating files:  90% (71519/79465)
+2026-12-15T12:40:39.7307172Z Updating files:  91% (72314/79465)
+2026-12-15T12:40:40.2655351Z Updating files:  91% (72496/79465)
+2026-12-15T12:40:40.7261819Z Updating files:  92% (73108/79465)
+2026-12-15T12:40:40.7576256Z Updating files:  92% (73844/79465)
+2026-12-15T12:40:40.8414104Z Updating files:  93% (73903/79465)
+2026-12-15T12:40:40.8832952Z Updating files:  94% (74698/79465)
+2026-12-15T12:40:41.0170350Z Updating files:  95% (75492/79465)
+2026-12-15T12:40:41.0987327Z Updating files:  96% (76287/79465)
+2026-12-15T12:40:41.7300215Z Updating files:  97% (77082/79465)
+2026-12-15T12:40:41.7322930Z Updating files:  97% (77853/79465)
+2026-12-15T12:40:41.8615012Z Updating files:  98% (77876/79465)
+2026-12-15T12:40:41.9451324Z Updating files:  99% (78671/79465)
+2026-12-15T12:40:41.9452284Z Updating files: 100% (79465/79465)
+2026-12-15T12:40:41.9453864Z Updating files: 100% (79465/79465), done.
+2026-12-15T12:40:42.0933953Z Note: switching to '878341967a86c9cc7d46718d821c7f752886c57c'.
+2026-12-15T12:40:42.0934377Z 
+2026-12-15T12:40:42.0934647Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T12:40:42.0935284Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T12:40:42.0935919Z state without impacting any branches by switching back to a branch.
+2026-12-15T12:40:42.0936288Z 
+2026-12-15T12:40:42.0936535Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T12:40:42.0937132Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T12:40:42.0937477Z 
+2026-12-15T12:40:42.0937608Z   git switch -c <new-branch-name>
+2026-12-15T12:40:42.0937838Z 
+2026-12-15T12:40:42.0937967Z Or undo this operation with:
+2026-12-15T12:40:42.0938178Z 
+2026-12-15T12:40:42.0938289Z   git switch -
+2026-12-15T12:40:42.0938562Z 
+2026-12-15T12:40:42.0938857Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T12:40:42.0939266Z 
+2026-12-15T12:40:42.0939627Z HEAD is now at 87834196 Merge pull request #298 from mitchell-d00/docs/al-historic-log-2026-12-13
+2026-12-15T12:40:42.1247229Z ##[endgroup]
+2026-12-15T12:40:42.1299754Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T12:40:42.1328312Z 878341967a86c9cc7d46718d821c7f752886c57c
+2026-12-15T12:40:42.1938568Z ##[group]Run actions/setup-python@v5
+2026-12-15T12:40:42.1939053Z with:
+2026-12-15T12:40:42.1939394Z   python-version: 3.12
+2026-12-15T12:40:42.1939797Z   check-latest: false
+2026-12-15T12:40:42.1943866Z   token: ***
+2026-12-15T12:40:42.1944108Z   update-environment: true
+2026-12-15T12:40:42.1944366Z   allow-prereleases: false
+2026-12-15T12:40:42.1944746Z   freethreaded: false
+2026-12-15T12:40:42.1945087Z ##[endgroup]
+2026-12-15T12:40:42.6050170Z ##[group]Installed versions
+2026-12-15T12:40:42.6616547Z (node:2549) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T12:40:42.6617292Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T12:40:42.6619187Z Successfully set up CPython (3.12.16)
+2026-12-15T12:40:42.6619989Z ##[endgroup]
+2026-12-15T12:40:42.6975081Z ##[group]Run actions/setup-node@v4
+2026-12-15T12:40:42.6975769Z with:
+2026-12-15T12:40:42.6976223Z   node-version: 24
+2026-12-15T12:40:42.6976687Z   always-auth: false
+2026-12-15T12:40:42.6977173Z   check-latest: false
+2026-12-15T12:40:42.6984005Z   token: ***
+2026-12-15T12:40:42.6984330Z env:
+2026-12-15T12:40:42.6984761Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:42.6985341Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T12:40:42.6985805Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:42.6986195Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:42.6986951Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:42.6987360Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T12:40:42.6987683Z ##[endgroup]
+2026-12-15T12:40:43.0453328Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-15T12:40:43.0457899Z (node:2557) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T12:40:43.0458774Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T12:40:43.0461505Z ##[group]Environment details
+2026-12-15T12:40:44.9897145Z node: v24.22.3
+2026-12-15T12:40:44.9897704Z npm: 11.19.1
+2026-12-15T12:40:44.9898115Z yarn: 1.22.22
+2026-12-15T12:40:44.9899517Z ##[endgroup]
+2026-12-15T12:40:45.0049363Z ##[group]Run test "$(git -C engine rev-parse HEAD)" = "$(python -c "import json;print(json.load(open('product/upstream.lock.json'))['commit'])")"
+2026-12-15T12:40:45.0050409Z [36;1mtest "$(git -C engine rev-parse HEAD)" = "$(python -c "import json;print(json.load(open('product/upstream.lock.json'))['commit'])")"[0m
+2026-12-15T12:40:45.0051101Z [36;1mtest -z "$(git -C engine diff --name-only HEAD)"[0m
+2026-12-15T12:40:45.0101067Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:40:45.0101352Z env:
+2026-12-15T12:40:45.0101649Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:45.0102167Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T12:40:45.0103012Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:45.0103471Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:45.0103914Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:45.0104394Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T12:40:45.0104764Z ##[endgroup]
+2026-12-15T12:40:45.1654759Z ##[group]Run python -m unittest discover -s tests -q
+2026-12-15T12:40:45.1655244Z [36;1mpython -m unittest discover -s tests -q[0m
+2026-12-15T12:40:45.1655646Z [36;1mpython tools/check_repository_infrastructure.py[0m
+2026-12-15T12:40:45.1656009Z [36;1mpython -m tools.audit_documentation[0m
+2026-12-15T12:40:45.1656356Z [36;1mpython -m tools.verify_reference_evidence[0m
+2026-12-15T12:40:45.1691132Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:40:45.1691379Z env:
+2026-12-15T12:40:45.1691652Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:45.1692107Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T12:40:45.1692766Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:45.1693176Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:45.1693579Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:40:45.1694023Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T12:40:45.1694351Z ##[endgroup]
+2026-12-15T12:41:13.5265555Z Executing <Task finished name='Task-5' coro=<BrowserBridgeTests.test_automatic_lookup_can_be_disabled_and_failure_preserves_chain() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine/tests/test_browser_bridge.py:124> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 13.865 seconds
+2026-12-15T12:41:17.1790569Z Executing <Task finished name='Task-10' coro=<BrowserBridgeTests.test_automatic_topic_lookup_captures_wiki_and_preserves_mode() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine/tests/test_browser_bridge.py:102> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 3.651 seconds
+2026-12-15T12:41:17.8619422Z Executing <Task finished name='Task-30' coro=<BrowserBridgeTests.test_exhausted_local_text_expands_once_without_skipping_new_source() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine/tests/test_browser_bridge.py:136> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 0.668 seconds
+2026-12-15T12:41:18.0920592Z Executing <Task finished name='Task-45' coro=<BrowserBridgeTests.test_import_retains_revision_pins_and_conflict_stops() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine/tests/test_browser_bridge.py:247> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 0.110 seconds
+2026-12-15T12:41:18.2476555Z Executing <Task finished name='Task-65' coro=<BrowserBridgeTests.test_old_browser_capture_reopens_without_rewriting_and_rejects_damage() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine/tests/test_browser_bridge.py:281> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 0.114 seconds
+2026-12-15T12:41:18.6281490Z Executing <Task finished name='Task-85' coro=<BrowserBridgeTests.test_search_crawls_wiki_builds_and_preserves_previous_session() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine/tests/test_browser_bridge.py:78> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 0.248 seconds
+2026-12-15T12:42:53.6161124Z wrote /tmp/mplpb-46a_etjx/corpus/output/index.html
+2026-12-15T12:43:10.3403404Z Who surveyed West Reach?
+2026-12-15T12:43:10.3404612Z supported_answer — supported_documentary_assertion
+2026-12-15T12:43:10.3406880Z Source assertion: Ada Rose surveyed West Reach. Source-attributed statement; event/person identity and historical truth are not independently verified.
+2026-12-15T12:43:10.3408459Z 
+2026-12-15T12:43:10.3408749Z Who wrote the berth ledger?
+2026-12-15T12:43:10.3409503Z clarify — documentary_scope_ambiguous
+2026-12-15T12:43:10.3411711Z Source assertion: Tomas Venn wrote the berth ledger. Source-attributed statement; event/person identity and historical truth are not independently verified.
+2026-12-15T12:43:10.3414400Z Source assertion: Elin Ward wrote the berth ledger. Source-attributed statement; event/person identity and historical truth are not independently verified.
+2026-12-15T12:43:10.3416086Z Unresolved: Who wrote the berth ledger: Exact requested argument, reference, qualification, or complete contrary-evidence search is not established.
+2026-12-15T12:43:10.3416867Z 
+2026-12-15T12:43:10.3417183Z Did surveying West Reach cause the bombardment of South Cove?
+2026-12-15T12:43:10.3417795Z abstain — interpretation_unsupported
+2026-12-15T12:43:10.3418652Z Eligible passages exist, but the strict reader cannot establish an answer to this question.
+2026-12-15T12:43:10.3419150Z 
+2026-12-15T12:43:10.3419826Z Distinguish the bombardment, surrender, evacuation and telegram dates in the South Cove record, without treating the webpage review date as an event date.
+2026-12-15T12:43:10.3420637Z supported_answer — supported_documentary_assertion
+2026-12-15T12:43:10.3427783Z The source states these separate date relationships. telegram: July 23, 1884 [source_catalogue_document_date; year 1884]. Source statement: “Citation: Telegram from Captain Vale announcing withdrawal from South Cove; July 23, 1884; Archive collection.”. bombardment: July 18 [source_reported_action_date; year unstated]. Source statement: “On July 18, the coastal artillery opened fire on the harbour.”. surrender: July 19 at 4:15 p.m. [source_reported_action_date; year unstated]. Source statement: “At 4:15 p.m., July 19, Captain Vale surrendered South Cove, evacuating the garrison on the following day.”. evacuation: the following day (calendar day: July 20) [explicit_same_clause_relative_date; year unstated]. Source statement: “At 4:15 p.m., July 19, Captain Vale surrendered South Cove, evacuating the garrison on the following day.”. Webpage review: March 2, 2021; not an event date. Only the complete cited wording is checked; historical truth and event/person identity are not independently verified. Date relationships are source-attributed; catalogue dates do not prove dispatch or receipt. Artillery firing is a literal action category, not resolved historical event identity. No year is inherited from another date role. Calendar display arithmetic uses the proleptic Gregorian convention; the source calendar is not authenticated.
+2026-12-15T12:43:10.3432953Z 
+2026-12-15T12:43:10.3433077Z DP00001 completed
+2026-12-15T12:45:39.2182335Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET / HTTP/1.1" 200 -
+2026-12-15T12:45:39.2192316Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /index.html HTTP/1.1" 200 -
+2026-12-15T12:45:39.2205266Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/experiment HTTP/1.1" 200 -
+2026-12-15T12:45:39.2213225Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /missing HTTP/1.1" 404 -
+2026-12-15T12:45:39.2221150Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET / HTTP/1.1" 200 -
+2026-12-15T12:45:39.2582125Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T12:45:39.2765436Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T12:45:39.2903752Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T12:45:39.3282352Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T12:45:39.3862741Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T12:45:39.3886310Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/chat/export HTTP/1.1" 200 -
+2026-12-15T12:45:39.3922245Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/chat/resume HTTP/1.1" 200 -
+2026-12-15T12:45:39.3939668Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/chat/reset HTTP/1.1" 200 -
+2026-12-15T12:45:39.3949108Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/chat/export HTTP/1.1" 400 -
+2026-12-15T12:45:39.4245622Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T12:45:39.4525341Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T12:45:39.5014128Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T12:45:39.5169994Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T12:45:39.5198872Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/page?corpus=canned&path=canned-0001.html&profile=external HTTP/1.1" 400 -
+2026-12-15T12:45:39.5226548Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/page?corpus=canned&path=canned-0001.html&profile=internal HTTP/1.1" 200 -
+2026-12-15T12:45:39.5235468Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/state HTTP/1.1" 403 -
+2026-12-15T12:45:39.5243768Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 403 -
+2026-12-15T12:45:39.5439514Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/history HTTP/1.1" 200 -
+2026-12-15T12:45:39.5451430Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T12:45:39.5460380Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T12:45:39.5469638Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T12:45:39.5478254Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T12:45:39.5486191Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 415 -
+2026-12-15T12:45:39.5672001Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/inventory?corpus=studio&profile=internal HTTP/1.1" 200 -
+2026-12-15T12:45:39.5852841Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/page?corpus=studio&path=derived%2Fstudio-0024.html HTTP/1.1" 400 -
+2026-12-15T12:45:39.5888624Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/inventory?corpus=canned&profile=external HTTP/1.1" 200 -
+2026-12-15T12:45:39.5955345Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/page?corpus=canned&path=..%2F..%2FREADME.md HTTP/1.1" 400 -
+2026-12-15T12:45:39.5969489Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T12:45:39.5983963Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/team-building?role=betty HTTP/1.1" 200 -
+2026-12-15T12:45:39.5997980Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/team-building?role=al HTTP/1.1" 200 -
+2026-12-15T12:45:39.6006340Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "GET /api/team-building?role=unknown HTTP/1.1" 400 -
+2026-12-15T12:45:39.6153231Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T12:45:39.6333025Z 127.0.0.1 - - [15/Dec/2026 12:45:39] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T12:45:47.7646775Z Executing <Task finished name='Task-126' coro=<LiveAcquisitionRegressionTests.test_dictionary_stays_local_with_enabled_wiki_for_prefixed_apple() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine/tests/test_live_acquisition.py:11> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 7.180 seconds
+2026-12-15T12:45:54.9755951Z Executing <Task finished name='Task-131' coro=<LiveAcquisitionRegressionTests.test_failed_automatic_lookup_backs_off_without_changing_evidence() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine/tests/test_live_acquisition.py:36> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 7.209 seconds
+2026-12-15T12:50:14.4150032Z 127.0.0.1 - - [15/Dec/2026 12:50:14] "POST /api/work HTTP/1.1" 400 -
+2026-12-15T12:50:14.4160143Z 127.0.0.1 - - [15/Dec/2026 12:50:14] "POST /api/work HTTP/1.1" 400 -
+2026-12-15T12:50:14.4192668Z 127.0.0.1 - - [15/Dec/2026 12:50:14] "POST /api/work HTTP/1.1" 200 -
+2026-12-15T12:50:14.4201255Z 127.0.0.1 - - [15/Dec/2026 12:50:14] "GET /api/query HTTP/1.1" 404 -
+2026-12-15T12:50:14.4209512Z 127.0.0.1 - - [15/Dec/2026 12:50:14] "GET /api/page?corpus=studio&path=kiln/studio-0004.html HTTP/1.1" 404 -
+2026-12-15T12:50:14.4217037Z 127.0.0.1 - - [15/Dec/2026 12:50:14] "GET /api/state HTTP/1.1" 404 -
+2026-12-15T12:50:14.4225296Z 127.0.0.1 - - [15/Dec/2026 12:50:14] "GET / HTTP/1.1" 404 -
+2026-12-15T12:50:14.4232364Z 127.0.0.1 - - [15/Dec/2026 12:50:14] "POST /api/query HTTP/1.1" 404 -
+2026-12-15T12:51:36.6937018Z ----------------------------------------------------------------------
+2026-12-15T12:51:36.6937665Z Ran 2090 tests in 649.925s
+2026-12-15T12:51:36.6937877Z 
+2026-12-15T12:51:36.6937993Z OK (skipped=1)
+2026-12-15T12:51:38.1521071Z PASS infrastructure synchronization: desktop index.html, generated Pages runtime, JavaScript API, corpus staging, docs and workflows are linked
+2026-12-15T12:51:38.1523124Z NOTE static linkage is not runtime/deployment evidence; exact archive, Pyodide and real Chromium tests remain required
+2026-12-15T12:51:39.6921169Z {
+2026-12-15T12:51:39.6921638Z   "reviewed_on": "2026-12-02",
+2026-12-15T12:51:39.6922277Z   "inspected_revision": "914311ef873fc6a814dce6ead484b46dc960a4d6",
+2026-12-15T12:51:39.6923119Z   "documents": 1757,
+2026-12-15T12:51:39.6923481Z   "classifications": {
+2026-12-15T12:51:39.6923896Z     "historical": 1400,
+2026-12-15T12:51:39.6924275Z     "current": 344,
+2026-12-15T12:51:39.6924591Z     "vendor": 13
+2026-12-15T12:51:39.6924887Z   },
+2026-12-15T12:51:39.6925203Z   "evaluation_families": 75,
+2026-12-15T12:51:39.6926152Z   "meaning": "Inventory, preserved bytes and retained test/tool paths checked; historical metrics are not rerun by this check."
+2026-12-15T12:51:39.6927023Z }
+2026-12-15T12:52:09.7086908Z {
+2026-12-15T12:52:09.7089235Z   "role": "Authored development replay; not independent validation or external fact certification",
+2026-12-15T12:52:09.7090784Z   "evaluated_source_revision": "1fc908bdead1eb326427a84d8a0d7175a89fb9dd",
+2026-12-15T12:52:09.7091700Z   "versions": [
+2026-12-15T12:52:09.7091990Z     {
+2026-12-15T12:52:09.7092267Z       "version": "0.0.0",
+2026-12-15T12:52:09.7092917Z       "positive_supported": 0,
+2026-12-15T12:52:09.7093297Z       "positive_total": 73,
+2026-12-15T12:52:09.7093675Z       "negative_refusals": 20,
+2026-12-15T12:52:09.7094027Z       "negative_total": 20,
+2026-12-15T12:52:09.7094397Z       "wrong_returns": 0,
+2026-12-15T12:52:09.7094728Z       "ambiguities": 0
+2026-12-15T12:52:09.7095039Z     },
+2026-12-15T12:52:09.7095679Z     {
+2026-12-15T12:52:09.7095947Z       "version": "0.1.0",
+2026-12-15T12:52:09.7096317Z       "positive_supported": 23,
+2026-12-15T12:52:09.7096687Z       "positive_total": 73,
+2026-12-15T12:52:09.7097061Z       "negative_refusals": 20,
+2026-12-15T12:52:09.7097412Z       "negative_total": 20,
+2026-12-15T12:52:09.7097755Z       "wrong_returns": 0,
+2026-12-15T12:52:09.7098081Z       "ambiguities": 0
+2026-12-15T12:52:09.7098380Z     },
+2026-12-15T12:52:09.7098628Z     {
+2026-12-15T12:52:09.7098890Z       "version": "0.2.0",
+2026-12-15T12:52:09.7099255Z       "positive_supported": 48,
+2026-12-15T12:52:09.7099619Z       "positive_total": 73,
+2026-12-15T12:52:09.7099997Z       "negative_refusals": 20,
+2026-12-15T12:52:09.7100347Z       "negative_total": 20,
+2026-12-15T12:52:09.7100685Z       "wrong_returns": 0,
+2026-12-15T12:52:09.7101015Z       "ambiguities": 0
+2026-12-15T12:52:09.7101312Z     },
+2026-12-15T12:52:09.7101561Z     {
+2026-12-15T12:52:09.7101832Z       "version": "0.3.0",
+2026-12-15T12:52:09.7102201Z       "positive_supported": 73,
+2026-12-15T12:52:09.7102761Z       "positive_total": 73,
+2026-12-15T12:52:09.7103070Z       "negative_refusals": 20,
+2026-12-15T12:52:09.7103309Z       "negative_total": 20,
+2026-12-15T12:52:09.7103542Z       "wrong_returns": 0,
+2026-12-15T12:52:09.7103768Z       "ambiguities": 0
+2026-12-15T12:52:09.7103975Z     }
+2026-12-15T12:52:09.7104157Z   ],
+2026-12-15T12:52:09.7104409Z   "current_engine_matches_recorded": false
+2026-12-15T12:52:09.7104691Z }
+2026-12-15T12:52:09.7232306Z ##[group]Run python tools/check_ui_script.py
+2026-12-15T12:52:09.7233025Z [36;1mpython tools/check_ui_script.py[0m
+2026-12-15T12:52:09.7233366Z [36;1mnode tools/check_browser_transport.cjs[0m
+2026-12-15T12:52:09.7233708Z [36;1mnode tests/javascript-api.cjs[0m
+2026-12-15T12:52:09.7234015Z [36;1mnode crawler/test_worker.mjs[0m
+2026-12-15T12:52:09.7269024Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:52:09.7269300Z env:
+2026-12-15T12:52:09.7269592Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:09.7270114Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T12:52:09.7270608Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:09.7271046Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:09.7271489Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:09.7271928Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T12:52:09.7272322Z ##[endgroup]
+2026-12-15T12:52:10.5294533Z PASS: script workflow, source controls, profile changes, clarification, history, experiment, chat/rule/creator rendering, escaping, preferences, stale responses and file-mode instructions. No browser rendering performed.
+2026-12-15T12:52:10.5971711Z PASS browser transport: serialized engine calls, save-before-success, conflict retention, quota stop, embedded hash rejection and client RPC. No browser layout/IndexedDB test.
+2026-12-15T12:52:12.5441698Z PASS JavaScript API: real engine parity, ambiguity/refusal, delivery profiles, offline default, opt-in Wikipedia fixtures, sessions, imports, validation, readiness and error recovery.
+2026-12-15T12:52:12.6417540Z PASS general web crawler: bounded link following, robots, public URL guards, pins and secret isolation. Fixture network only.
+2026-12-15T12:52:12.6516434Z ##[group]Run curl --fail --location --retry 2 https://github.com/pyodide/pyodide/releases/download/314.0.7/pyodide-core-314.0.7.tar.bz2 --output "$RUNNER_TEMP/pyodide-core-314.0.7.tar.bz2"
+2026-12-15T12:52:12.6517805Z [36;1mcurl --fail --location --retry 2 https://github.com/pyodide/pyodide/releases/download/314.0.7/pyodide-core-314.0.7.tar.bz2 --output "$RUNNER_TEMP/pyodide-core-314.0.7.tar.bz2"[0m
+2026-12-15T12:52:12.6552124Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:52:12.6552378Z env:
+2026-12-15T12:52:12.6552935Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:12.6553388Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T12:52:12.6554113Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:12.6554508Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:12.6554894Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:12.6555315Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T12:52:12.6555642Z ##[endgroup]
+2026-12-15T12:52:12.6704289Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-15T12:52:12.6705592Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-15T12:52:12.6706517Z 
+2026-12-15T12:52:12.8303769Z   0      0   0      0   0      0      0      0                              0
+2026-12-15T12:52:12.8304907Z   0      0   0      0   0      0      0      0                              0
+2026-12-15T12:52:12.8306102Z   0      0   0      0   0      0      0      0                              0
+2026-12-15T12:52:12.8307029Z 
+2026-12-15T12:52:12.8718094Z   0      0   0      0   0      0      0      0                              0
+2026-12-15T12:52:12.8719072Z 100  6.44M 100  6.44M   0      0 31.92M      0                              0
+2026-12-15T12:52:12.8719943Z 100  6.44M 100  6.44M   0      0 31.91M      0                              0
+2026-12-15T12:52:12.8720811Z 100  6.44M 100  6.44M   0      0 31.90M      0                              0
+2026-12-15T12:52:12.8802052Z ##[group]Run python tools/build_browser_runtime.py --core-archive "$RUNNER_TEMP/pyodide-core-314.0.7.tar.bz2" --output dist/MPLPB_Browser.html
+2026-12-15T12:52:12.8803409Z [36;1mpython tools/build_browser_runtime.py --core-archive "$RUNNER_TEMP/pyodide-core-314.0.7.tar.bz2" --output dist/MPLPB_Browser.html[0m
+2026-12-15T12:52:12.8836934Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:52:12.8837188Z env:
+2026-12-15T12:52:12.8837465Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:12.8837923Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T12:52:12.8838374Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:12.8838750Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:12.8839135Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:12.8839516Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T12:52:12.8839836Z ##[endgroup]
+2026-12-15T12:52:16.9257521Z {
+2026-12-15T12:52:16.9258287Z   "output": "dist/MPLPB_Browser.html",
+2026-12-15T12:52:16.9259113Z   "bytes": 40574127,
+2026-12-15T12:52:16.9260156Z   "sha256": "d805897fdb7c8a764947b1f545f876427e180cdbb6f5114eb1354e968dfa5ec2",
+2026-12-15T12:52:16.9261086Z   "bundled_files": 673,
+2026-12-15T12:52:16.9261578Z   "pyodide": "314.0.7",
+2026-12-15T12:52:16.9262269Z   "core_release_sha256": "2abdcc2e35208af406e07724cffa85bc582ced97e9028383ecf5462541393f95"
+2026-12-15T12:52:16.9263260Z }
+2026-12-15T12:52:16.9508140Z ##[group]Run tar -xjf "$RUNNER_TEMP/pyodide-core-314.0.7.tar.bz2" -C "$RUNNER_TEMP"
+2026-12-15T12:52:16.9508801Z [36;1mtar -xjf "$RUNNER_TEMP/pyodide-core-314.0.7.tar.bz2" -C "$RUNNER_TEMP"[0m
+2026-12-15T12:52:16.9509400Z [36;1mnode tools/check_browser_wasm.mjs "$RUNNER_TEMP/pyodide" dist/MPLPB_Browser.html[0m
+2026-12-15T12:52:16.9543764Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:52:16.9544025Z env:
+2026-12-15T12:52:16.9544304Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:16.9544779Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T12:52:16.9545243Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:16.9545655Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:16.9546062Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:52:16.9546481Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T12:52:16.9546862Z ##[endgroup]
+2026-12-15T12:52:20.8841203Z PASS Betty and Al public roles in bundled WebAssembly
+2026-12-15T12:52:21.2228431Z PASS public JavaScript API on real WebAssembly
+2026-12-15T12:52:21.2961996Z corpora [
+2026-12-15T12:52:21.2963103Z   'canned',    'studio',
+2026-12-15T12:52:21.2963576Z   'gate',      'dogs',
+2026-12-15T12:52:21.2963955Z   'system',    'logic',
+2026-12-15T12:52:21.2964319Z   'reference', 'wiki'
+2026-12-15T12:52:21.2964658Z ]
+2026-12-15T12:52:22.0829559Z PASS WASM imported-source polarity conflict
+2026-12-15T12:52:22.2119509Z PASS WASM checked documentary assertions and partial composition
+2026-12-15T12:52:22.2633980Z PASS WASM collection conjunction distinguishes explicit no-cook
+2026-12-15T12:52:22.4684219Z PASS WASM source-framed complete comparison and unresolved motive
+2026-12-15T12:52:42.8303587Z PASS real WebAssembly: ownership, relation proof, summary, withholding, memory, saved relaunch, fixture imports, isolated collections, offline references, grounded follow-ups and social turn-taking.
+2026-12-15T12:53:00.3586881Z WASM dialogue scenarios passed
+2026-12-15T12:53:04.2983956Z WASM natural requests and adaptive guidance passed
+2026-12-15T12:53:04.3183921Z WASM off-record source and persistence boundaries passed
+2026-12-15T12:53:13.2694320Z WASM structured requests passed in Chat, Serious and free chat
+2026-12-15T12:53:13.8774812Z WASM library routing, scope clarification and return paths passed
+2026-12-15T12:53:16.6431406Z WASM deterministic generation and evidence boundaries passed in all three modes
+2026-12-15T12:54:15.7309483Z WASM natural self/content conversation, seed discussion and sense-specific nuance passed
+2026-12-15T12:54:15.7876290Z ##[group]Run python scripts/build_oneowner.py --engine ../engine --standalone ../engine/dist/MPLPB_Browser.html --output dist/OneOwner.html --zip dist/OneOwner.zip
+2026-12-15T12:54:15.7877626Z [36;1mpython scripts/build_oneowner.py --engine ../engine --standalone ../engine/dist/MPLPB_Browser.html --output dist/OneOwner.html --zip dist/OneOwner.zip[0m
+2026-12-15T12:54:15.7912348Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:54:15.7913071Z env:
+2026-12-15T12:54:15.7913458Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:54:15.7913986Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T12:54:15.7914669Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:54:15.7915150Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:54:15.7915675Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:54:15.7916178Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T12:54:15.7916869Z ##[endgroup]
+2026-12-15T12:56:32.6959992Z {
+2026-12-15T12:56:32.6960765Z   "input_sha256": "d805897fdb7c8a764947b1f545f876427e180cdbb6f5114eb1354e968dfa5ec2",
+2026-12-15T12:56:32.6961867Z   "output_sha256": "52579b9b476b41168a79a77f14f1cde54726564c3c217c89df9e7dfade8fa940",
+2026-12-15T12:56:32.6962969Z   "output_size": 40748454,
+2026-12-15T12:56:32.6963543Z   "upstream_commit": "878341967a86c9cc7d46718d821c7f752886c57c",
+2026-12-15T12:56:32.6964184Z   "destination": "dist/OneOwner.html",
+2026-12-15T12:56:32.6964657Z   "archive": {
+2026-12-15T12:56:32.6965032Z     "zip": "dist/OneOwner.zip",
+2026-12-15T12:56:32.6965753Z     "sha256": "7e17008072bc33b68f57d238dbb198bbcca074c70614d55794a0a90236dc80f7",
+2026-12-15T12:56:32.6966437Z     "files": 79473
+2026-12-15T12:56:32.6966759Z   }
+2026-12-15T12:56:32.6967036Z }
+2026-12-15T12:56:32.7101320Z ##[group]Run mkdir extracted
+2026-12-15T12:56:32.7101637Z [36;1mmkdir extracted[0m
+2026-12-15T12:56:32.7101940Z [36;1munzip -q product/dist/OneOwner.zip -d extracted[0m
+2026-12-15T12:56:32.7102281Z [36;1mpython - <<'PY'[0m
+2026-12-15T12:56:32.7102817Z [36;1mimport hashlib,json,pathlib[0m
+2026-12-15T12:56:32.7103117Z [36;1mroot=pathlib.Path('extracted')[0m
+2026-12-15T12:56:32.7103489Z [36;1mm=json.loads((root/'ONEOWNER-MANIFEST.json').read_text())[0m
+2026-12-15T12:56:32.7103877Z [36;1mfor name,digest in m['files'].items():[0m
+2026-12-15T12:56:32.7104304Z [36;1m    assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name[0m
+2026-12-15T12:56:32.7105010Z [36;1massert (root/'OneOwner.html').exists()[0m
+2026-12-15T12:56:32.7105445Z [36;1massert (root/'desktop/.github/workflows/pr-validation.yml').exists()[0m
+2026-12-15T12:56:32.7105964Z [36;1mprint('Extracted archive manifest and hidden workflows verified')[0m
+2026-12-15T12:56:32.7106391Z [36;1mPY[0m
+2026-12-15T12:56:32.7106600Z [36;1mcd extracted/desktop[0m
+2026-12-15T12:56:32.7106893Z [36;1mpython -m unittest discover -s tests -q[0m
+2026-12-15T12:56:32.7107211Z [36;1mnode tests/javascript-api.cjs[0m
+2026-12-15T12:56:32.7107600Z [36;1m# The desktop product index is intentionally presentation-adapted;[0m
+2026-12-15T12:56:32.7108125Z [36;1m# original infrastructure synchronization was validated before packaging.[0m
+2026-12-15T12:56:32.7141432Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:56:32.7141683Z env:
+2026-12-15T12:56:32.7141950Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:56:32.7142389Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T12:56:32.7143085Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:56:32.7143486Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:56:32.7143873Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T12:56:32.7144277Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T12:56:32.7144607Z ##[endgroup]
+2026-12-15T12:57:01.4859900Z Extracted archive manifest and hidden workflows verified
+2026-12-15T12:57:30.1551844Z Executing <Task finished name='Task-5' coro=<BrowserBridgeTests.test_automatic_lookup_can_be_disabled_and_failure_preserves_chain() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tests/test_browser_bridge.py:124> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 14.395 seconds
+2026-12-15T12:57:33.9322830Z Executing <Task finished name='Task-10' coro=<BrowserBridgeTests.test_automatic_topic_lookup_captures_wiki_and_preserves_mode() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tests/test_browser_bridge.py:102> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 3.775 seconds
+2026-12-15T12:57:34.6236251Z Executing <Task finished name='Task-30' coro=<BrowserBridgeTests.test_exhausted_local_text_expands_once_without_skipping_new_source() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tests/test_browser_bridge.py:136> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 0.677 seconds
+2026-12-15T12:57:34.8526229Z Executing <Task finished name='Task-45' coro=<BrowserBridgeTests.test_import_retains_revision_pins_and_conflict_stops() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tests/test_browser_bridge.py:247> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 0.112 seconds
+2026-12-15T12:57:35.0153920Z Executing <Task finished name='Task-65' coro=<BrowserBridgeTests.test_old_browser_capture_reopens_without_rewriting_and_rejects_damage() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tests/test_browser_bridge.py:281> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 0.121 seconds
+2026-12-15T12:57:35.4033555Z Executing <Task finished name='Task-85' coro=<BrowserBridgeTests.test_search_crawls_wiki_builds_and_preserves_previous_session() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tests/test_browser_bridge.py:78> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 0.253 seconds
+2026-12-15T12:59:11.3122234Z wrote /tmp/mplpb-utpny151/corpus/output/index.html
+2026-12-15T12:59:28.1185267Z Who surveyed West Reach?
+2026-12-15T12:59:28.1186663Z supported_answer — supported_documentary_assertion
+2026-12-15T12:59:28.1188424Z Source assertion: Ada Rose surveyed West Reach. Source-attributed statement; event/person identity and historical truth are not independently verified.
+2026-12-15T12:59:28.1189617Z 
+2026-12-15T12:59:28.1189847Z Who wrote the berth ledger?
+2026-12-15T12:59:28.1190617Z clarify — documentary_scope_ambiguous
+2026-12-15T12:59:28.1192309Z Source assertion: Tomas Venn wrote the berth ledger. Source-attributed statement; event/person identity and historical truth are not independently verified.
+2026-12-15T12:59:28.1195460Z Source assertion: Elin Ward wrote the berth ledger. Source-attributed statement; event/person identity and historical truth are not independently verified.
+2026-12-15T12:59:28.1198079Z Unresolved: Who wrote the berth ledger: Exact requested argument, reference, qualification, or complete contrary-evidence search is not established.
+2026-12-15T12:59:28.1199241Z 
+2026-12-15T12:59:28.1199741Z Did surveying West Reach cause the bombardment of South Cove?
+2026-12-15T12:59:28.1200725Z abstain — interpretation_unsupported
+2026-12-15T12:59:28.1201790Z Eligible passages exist, but the strict reader cannot establish an answer to this question.
+2026-12-15T12:59:28.1202767Z 
+2026-12-15T12:59:28.1204038Z Distinguish the bombardment, surrender, evacuation and telegram dates in the South Cove record, without treating the webpage review date as an event date.
+2026-12-15T12:59:28.1214245Z supported_answer — supported_documentary_assertion
+2026-12-15T12:59:28.1227863Z The source states these separate date relationships. telegram: July 23, 1884 [source_catalogue_document_date; year 1884]. Source statement: “Citation: Telegram from Captain Vale announcing withdrawal from South Cove; July 23, 1884; Archive collection.”. bombardment: July 18 [source_reported_action_date; year unstated]. Source statement: “On July 18, the coastal artillery opened fire on the harbour.”. surrender: July 19 at 4:15 p.m. [source_reported_action_date; year unstated]. Source statement: “At 4:15 p.m., July 19, Captain Vale surrendered South Cove, evacuating the garrison on the following day.”. evacuation: the following day (calendar day: July 20) [explicit_same_clause_relative_date; year unstated]. Source statement: “At 4:15 p.m., July 19, Captain Vale surrendered South Cove, evacuating the garrison on the following day.”. Webpage review: March 2, 2021; not an event date. Only the complete cited wording is checked; historical truth and event/person identity are not independently verified. Date relationships are source-attributed; catalogue dates do not prove dispatch or receipt. Artillery firing is a literal action category, not resolved historical event identity. No year is inherited from another date role. Calendar display arithmetic uses the proleptic Gregorian convention; the source calendar is not authenticated.
+2026-12-15T12:59:28.1237084Z 
+2026-12-15T12:59:28.1237313Z DP00001 completed
+2026-12-15T13:01:58.3843735Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET / HTTP/1.1" 200 -
+2026-12-15T13:01:58.3854808Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /index.html HTTP/1.1" 200 -
+2026-12-15T13:01:58.3867855Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/experiment HTTP/1.1" 200 -
+2026-12-15T13:01:58.3876190Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /missing HTTP/1.1" 404 -
+2026-12-15T13:01:58.3883471Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET / HTTP/1.1" 200 -
+2026-12-15T13:01:58.4257087Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T13:01:58.4438247Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T13:01:58.4577163Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T13:01:58.4951416Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T13:01:58.5527945Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T13:01:58.5552300Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/chat/export HTTP/1.1" 200 -
+2026-12-15T13:01:58.5587857Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/chat/resume HTTP/1.1" 200 -
+2026-12-15T13:01:58.5625728Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/chat/reset HTTP/1.1" 200 -
+2026-12-15T13:01:58.5634554Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/chat/export HTTP/1.1" 400 -
+2026-12-15T13:01:58.5933103Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T13:01:58.6214152Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T13:01:58.6738659Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/chat HTTP/1.1" 200 -
+2026-12-15T13:01:58.6886784Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T13:01:58.6914967Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/page?corpus=canned&path=canned-0001.html&profile=external HTTP/1.1" 400 -
+2026-12-15T13:01:58.6942976Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/page?corpus=canned&path=canned-0001.html&profile=internal HTTP/1.1" 200 -
+2026-12-15T13:01:58.6950759Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/state HTTP/1.1" 403 -
+2026-12-15T13:01:58.6959441Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 403 -
+2026-12-15T13:01:58.7157747Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/history HTTP/1.1" 200 -
+2026-12-15T13:01:58.7171140Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T13:01:58.7180027Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T13:01:58.7189588Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T13:01:58.7198393Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T13:01:58.7206350Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 415 -
+2026-12-15T13:01:58.7392418Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/inventory?corpus=studio&profile=internal HTTP/1.1" 200 -
+2026-12-15T13:01:58.7568812Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/page?corpus=studio&path=derived%2Fstudio-0024.html HTTP/1.1" 400 -
+2026-12-15T13:01:58.7603069Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/inventory?corpus=canned&profile=external HTTP/1.1" 200 -
+2026-12-15T13:01:58.7669718Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/page?corpus=canned&path=..%2F..%2FREADME.md HTTP/1.1" 400 -
+2026-12-15T13:01:58.7684156Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 400 -
+2026-12-15T13:01:58.7698101Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/team-building?role=betty HTTP/1.1" 200 -
+2026-12-15T13:01:58.7711999Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/team-building?role=al HTTP/1.1" 200 -
+2026-12-15T13:01:58.7720304Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "GET /api/team-building?role=unknown HTTP/1.1" 400 -
+2026-12-15T13:01:58.7867170Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T13:01:58.8045195Z 127.0.0.1 - - [15/Dec/2026 13:01:58] "POST /api/query HTTP/1.1" 200 -
+2026-12-15T13:02:06.9468696Z Executing <Task finished name='Task-126' coro=<LiveAcquisitionRegressionTests.test_dictionary_stays_local_with_enabled_wiki_for_prefixed_apple() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tests/test_live_acquisition.py:11> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 7.204 seconds
+2026-12-15T13:02:14.0999575Z Executing <Task finished name='Task-131' coro=<LiveAcquisitionRegressionTests.test_failed_automatic_lookup_backs_off_without_changing_evidence() done, defined at /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tests/test_live_acquisition.py:36> result=None created at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:100> took 7.151 seconds
+2026-12-15T13:06:30.7663558Z 127.0.0.1 - - [15/Dec/2026 13:06:30] "POST /api/work HTTP/1.1" 400 -
+2026-12-15T13:06:30.7672708Z 127.0.0.1 - - [15/Dec/2026 13:06:30] "POST /api/work HTTP/1.1" 400 -
+2026-12-15T13:06:30.7702882Z 127.0.0.1 - - [15/Dec/2026 13:06:30] "POST /api/work HTTP/1.1" 200 -
+2026-12-15T13:06:30.7711603Z 127.0.0.1 - - [15/Dec/2026 13:06:30] "GET /api/query HTTP/1.1" 404 -
+2026-12-15T13:06:30.7719248Z 127.0.0.1 - - [15/Dec/2026 13:06:30] "GET /api/page?corpus=studio&path=kiln/studio-0004.html HTTP/1.1" 404 -
+2026-12-15T13:06:30.7726145Z 127.0.0.1 - - [15/Dec/2026 13:06:30] "GET /api/state HTTP/1.1" 404 -
+2026-12-15T13:06:30.7733833Z 127.0.0.1 - - [15/Dec/2026 13:06:30] "GET / HTTP/1.1" 404 -
+2026-12-15T13:06:30.7741521Z 127.0.0.1 - - [15/Dec/2026 13:06:30] "POST /api/query HTTP/1.1" 404 -
+2026-12-15T13:07:53.5698951Z ======================================================================
+2026-12-15T13:07:53.5701087Z ERROR: test_html_embedding_is_current_idempotent_and_contains_original_script_first (test_browser_ai_assets.BrowserAIAssetsTests.test_html_embedding_is_current_idempotent_and_contains_original_script_first)
+2026-12-15T13:07:53.5703140Z ----------------------------------------------------------------------
+2026-12-15T13:07:53.5703803Z Traceback (most recent call last):
+2026-12-15T13:07:53.5705737Z   File "/home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tests/test_browser_ai_assets.py", line 46, in test_html_embedding_is_current_idempotent_and_contains_original_script_first
+2026-12-15T13:07:53.5707351Z     A.embed(check=True)
+2026-12-15T13:07:53.5708577Z   File "/home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/extracted/desktop/tools/build_ai_assets.py", line 150, in embed
+2026-12-15T13:07:53.5710348Z     if updated!=original:raise ValueError('Optional helper HTML is stale; run python tools/build_ai_assets.py --embed-helper')
+2026-12-15T13:07:53.5711617Z                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-15T13:07:53.5712890Z ValueError: Optional helper HTML is stale; run python tools/build_ai_assets.py --embed-helper
+2026-12-15T13:07:53.5713558Z 
+2026-12-15T13:07:53.5713972Z ----------------------------------------------------------------------
+2026-12-15T13:07:53.5714560Z Ran 2090 tests in 650.806s
+2026-12-15T13:07:53.5714800Z 
+2026-12-15T13:07:53.5714995Z FAILED (errors=1, skipped=1)
+2026-12-15T13:07:54.1677517Z ##[error]Process completed with exit code 1.
+2026-12-15T13:07:54.1805284Z ##[group]Run actions/upload-artifact@v4
+2026-12-15T13:07:54.1805596Z with:
+2026-12-15T13:07:54.1805817Z   name: oneowner-candidate-49542057767
+2026-12-15T13:07:54.1807696Z   path: product/dist/OneOwner.zip
+product/dist/OneOwner.html
+/home/runner/work/_temp/oneowner-browser/
+/home/runner/work/_temp/oneowner-synthetic/
+/home/runner/work/_temp/oneowner-chat/
+/home/runner/work/_temp/oneowner-link/
+/home/runner/work/_temp/oneowner-learn/
+/home/runner/work/_temp/oneowner-settings/
+/home/runner/work/_temp/oneowner-discovery/
+/home/runner/work/_temp/oneowner-hub-negative/
+/home/runner/work/_temp/oneowner-busy-controls/
+/home/runner/work/_temp/oneowner-current-product/
+
+2026-12-15T13:07:54.1809570Z   if-no-files-found: warn
+2026-12-15T13:07:54.1809805Z   retention-days: 30
+2026-12-15T13:07:54.1810025Z   compression-level: 6
+2026-12-15T13:07:54.1810243Z   overwrite: false
+2026-12-15T13:07:54.1810463Z   include-hidden-files: false
+2026-12-15T13:07:54.1810696Z env:
+2026-12-15T13:07:54.1810979Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T13:07:54.1811408Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T13:07:54.1811848Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T13:07:54.1812238Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T13:07:54.1812848Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T13:07:54.1813247Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T13:07:54.1813584Z ##[endgroup]
+2026-12-15T13:07:54.3522121Z (node:5389) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T13:07:54.3524312Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T13:07:54.3635568Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-15T13:07:54.3638406Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+2026-12-15T13:07:54.3639418Z With the provided path, there will be 2 files uploaded
+2026-12-15T13:07:54.3640047Z Artifact name is valid!
+2026-12-15T13:07:54.3640353Z Root directory input is valid!
+2026-12-15T13:07:54.5659905Z Beginning upload of artifact content to blob storage
+2026-12-15T13:07:54.8819145Z (node:5389) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T13:07:55.0375373Z Uploaded bytes 8388608
+2026-12-15T13:07:55.2982358Z Uploaded bytes 16777216
+2026-12-15T13:07:55.5059876Z Uploaded bytes 25165824
+2026-12-15T13:07:55.7318383Z Uploaded bytes 33554432
+2026-12-15T13:07:56.0763513Z Uploaded bytes 41943040
+2026-12-15T13:07:56.3085962Z Uploaded bytes 50331648
+2026-12-15T13:07:56.5291080Z Uploaded bytes 58720256
+2026-12-15T13:07:56.7311648Z Uploaded bytes 67108864
+2026-12-15T13:07:57.0455494Z Uploaded bytes 75497472
+2026-12-15T13:07:57.2707759Z Uploaded bytes 83886080
+2026-12-15T13:07:57.5543448Z Uploaded bytes 92274688
+2026-12-15T13:07:57.7850066Z Uploaded bytes 100663296
+2026-12-15T13:07:58.0781387Z Uploaded bytes 109051904
+2026-12-15T13:07:58.2781380Z Uploaded bytes 117440512
+2026-12-15T13:07:58.5745676Z Uploaded bytes 125829120
+2026-12-15T13:07:58.8046912Z Uploaded bytes 134217728
+2026-12-15T13:07:59.0370771Z Uploaded bytes 142606336
+2026-12-15T13:07:59.3273650Z Uploaded bytes 150994944
+2026-12-15T13:07:59.6138312Z Uploaded bytes 159383552
+2026-12-15T13:07:59.8717363Z Uploaded bytes 167772160
+2026-12-15T13:08:00.0420680Z Uploaded bytes 176160768
+2026-12-15T13:08:00.3832262Z Uploaded bytes 184549376
+2026-12-15T13:08:00.6493303Z Uploaded bytes 192937984
+2026-12-15T13:08:00.8483820Z Uploaded bytes 201326592
+2026-12-15T13:08:01.1242326Z Uploaded bytes 209715200
+2026-12-15T13:08:01.4861263Z Uploaded bytes 218103808
+2026-12-15T13:08:01.7874362Z Uploaded bytes 226492416
+2026-12-15T13:08:01.9717905Z Uploaded bytes 234881024
+2026-12-15T13:08:02.2293981Z Uploaded bytes 243269632
+2026-12-15T13:08:02.4812398Z Uploaded bytes 251658240
+2026-12-15T13:08:02.7197999Z Uploaded bytes 260046848
+2026-12-15T13:08:02.9694738Z Uploaded bytes 268435456
+2026-12-15T13:08:03.2260094Z Uploaded bytes 276824064
+2026-12-15T13:08:03.4312972Z Uploaded bytes 285212672
+2026-12-15T13:08:03.6520492Z Uploaded bytes 293601280
+2026-12-15T13:08:03.8723480Z Uploaded bytes 301989888
+2026-12-15T13:08:04.2226470Z Uploaded bytes 310378496
+2026-12-15T13:08:04.4191964Z Uploaded bytes 318767104
+2026-12-15T13:08:04.6248754Z Uploaded bytes 327155712
+2026-12-15T13:08:04.8273514Z Uploaded bytes 335544320
+2026-12-15T13:08:05.1462025Z Uploaded bytes 343932928
+2026-12-15T13:08:05.5128226Z Uploaded bytes 352321536
+2026-12-15T13:08:05.7089091Z Uploaded bytes 360710144
+2026-12-15T13:08:05.9755092Z Uploaded bytes 369098752
+2026-12-15T13:08:06.3163710Z Uploaded bytes 377487360
+2026-12-15T13:08:06.6030108Z Uploaded bytes 385875968
+2026-12-15T13:08:06.8243551Z Uploaded bytes 394264576
+2026-12-15T13:08:07.0274506Z Uploaded bytes 402653184
+2026-12-15T13:08:07.3268064Z Uploaded bytes 411041792
+2026-12-15T13:08:07.5689386Z Uploaded bytes 419430400
+2026-12-15T13:08:07.8451999Z Uploaded bytes 427819008
+2026-12-15T13:08:08.0921631Z Uploaded bytes 436207616
+2026-12-15T13:08:08.3510857Z Uploaded bytes 444596224
+2026-12-15T13:08:08.5907782Z Uploaded bytes 452984832
+2026-12-15T13:08:08.8621714Z Uploaded bytes 461373440
+2026-12-15T13:08:09.0769497Z Uploaded bytes 469762048
+2026-12-15T13:08:09.3606880Z Uploaded bytes 478150656
+2026-12-15T13:08:09.6117793Z Uploaded bytes 486539264
+2026-12-15T13:08:09.8382907Z Uploaded bytes 494927872
+2026-12-15T13:08:10.0708763Z Uploaded bytes 503316480
+2026-12-15T13:08:10.2399972Z Uploaded bytes 511705088
+2026-12-15T13:08:10.4841283Z Uploaded bytes 520093696
+2026-12-15T13:08:10.7916526Z Uploaded bytes 528482304
+2026-12-15T13:08:11.0387452Z Uploaded bytes 536870912
+2026-12-15T13:08:11.2009969Z Uploaded bytes 545259520
+2026-12-15T13:08:11.5639061Z Uploaded bytes 553648128
+2026-12-15T13:08:11.6527561Z Uploaded bytes 562036736
+2026-12-15T13:08:11.9745039Z Uploaded bytes 570425344
+2026-12-15T13:08:12.1455561Z Uploaded bytes 578813952
+2026-12-15T13:08:12.3699738Z Uploaded bytes 587202560
+2026-12-15T13:08:12.5932903Z Uploaded bytes 595591168
+2026-12-15T13:08:12.8495766Z Uploaded bytes 603979776
+2026-12-15T13:08:13.0785255Z Uploaded bytes 612368384
+2026-12-15T13:08:13.3456976Z Uploaded bytes 620756992
+2026-12-15T13:08:13.4659418Z Uploaded bytes 629145600
+2026-12-15T13:08:13.7493515Z Uploaded bytes 637534208
+2026-12-15T13:08:14.0358059Z Uploaded bytes 645922816
+2026-12-15T13:08:14.2584594Z Uploaded bytes 654311424
+2026-12-15T13:08:14.4883050Z Uploaded bytes 662700032
+2026-12-15T13:08:14.7185659Z Uploaded bytes 671088640
+2026-12-15T13:08:14.9104741Z Uploaded bytes 679477248
+2026-12-15T13:08:15.1300229Z Uploaded bytes 687865856
+2026-12-15T13:08:15.3840047Z Uploaded bytes 696254464
+2026-12-15T13:08:15.6357318Z Uploaded bytes 704643072
+2026-12-15T13:08:15.9069631Z Uploaded bytes 713031680
+2026-12-15T13:08:16.1431883Z Uploaded bytes 721420288
+2026-12-15T13:08:16.3819372Z Uploaded bytes 729808896
+2026-12-15T13:08:16.6360398Z Uploaded bytes 738197504
+2026-12-15T13:08:16.8303663Z Uploaded bytes 746586112
+2026-12-15T13:08:17.0787795Z Uploaded bytes 754974720
+2026-12-15T13:08:17.3365219Z Uploaded bytes 763363328
+2026-12-15T13:08:17.5278652Z Uploaded bytes 771751936
+2026-12-15T13:08:17.7900350Z Uploaded bytes 780140544
+2026-12-15T13:08:18.0222269Z Uploaded bytes 788529152
+2026-12-15T13:08:18.2628544Z Uploaded bytes 796917760
+2026-12-15T13:08:18.4291381Z Uploaded bytes 805306368
+2026-12-15T13:08:18.7667365Z Uploaded bytes 813694976
+2026-12-15T13:08:18.9068373Z Uploaded bytes 822083584
+2026-12-15T13:08:19.1794139Z Uploaded bytes 830472192
+2026-12-15T13:08:19.3598922Z Uploaded bytes 838860800
+2026-12-15T13:08:19.6913344Z Uploaded bytes 847249408
+2026-12-15T13:08:19.8574721Z Uploaded bytes 855638016
+2026-12-15T13:08:20.1730183Z Uploaded bytes 864026624
+2026-12-15T13:08:20.3491944Z Uploaded bytes 872415232
+2026-12-15T13:08:20.5382018Z Uploaded bytes 880803840
+2026-12-15T13:08:20.7986326Z Uploaded bytes 889192448
+2026-12-15T13:08:21.1186517Z Uploaded bytes 897581056
+2026-12-15T13:08:21.4187668Z Uploaded bytes 905969664
+2026-12-15T13:08:21.6134469Z Uploaded bytes 914358272
+2026-12-15T13:08:21.8750165Z Uploaded bytes 922746880
+2026-12-15T13:08:22.0771480Z Uploaded bytes 931135488
+2026-12-15T13:08:22.3649530Z Uploaded bytes 939524096
+2026-12-15T13:08:22.5890711Z Uploaded bytes 947912704
+2026-12-15T13:08:22.8580371Z Uploaded bytes 956301312
+2026-12-15T13:08:23.0819011Z Uploaded bytes 964689920
+2026-12-15T13:08:23.3621375Z Uploaded bytes 973078528
+2026-12-15T13:08:23.6775937Z Uploaded bytes 981467136
+2026-12-15T13:08:23.8436224Z Uploaded bytes 989855744
+2026-12-15T13:08:24.1418601Z Uploaded bytes 998244352
+2026-12-15T13:08:24.3617331Z Uploaded bytes 1006632960
+2026-12-15T13:08:24.6666487Z Uploaded bytes 1015021568
+2026-12-15T13:08:24.8994611Z Uploaded bytes 1023410176
+2026-12-15T13:08:25.2716364Z Uploaded bytes 1031798784
+2026-12-15T13:08:25.3903201Z Uploaded bytes 1040187392
+2026-12-15T13:08:25.7028650Z Uploaded bytes 1048576000
+2026-12-15T13:08:25.8729887Z Uploaded bytes 1056964608
+2026-12-15T13:08:26.1163376Z Uploaded bytes 1065353216
+2026-12-15T13:08:26.3527420Z Uploaded bytes 1073741824
+2026-12-15T13:08:26.6281758Z Uploaded bytes 1082130432
+2026-12-15T13:08:26.8663657Z Uploaded bytes 1090519040
+2026-12-15T13:08:27.1316756Z Uploaded bytes 1098907648
+2026-12-15T13:08:27.3459780Z Uploaded bytes 1107296256
+2026-12-15T13:08:27.5727970Z Uploaded bytes 1115684864
+2026-12-15T13:08:27.8934012Z Uploaded bytes 1124073472
+2026-12-15T13:08:28.0743325Z Uploaded bytes 1132462080
+2026-12-15T13:08:28.3455328Z Uploaded bytes 1140850688
+2026-12-15T13:08:28.6148117Z Uploaded bytes 1149239296
+2026-12-15T13:08:28.8568475Z Uploaded bytes 1157627904
+2026-12-15T13:08:29.0993650Z Uploaded bytes 1166016512
+2026-12-15T13:08:29.3087618Z Uploaded bytes 1174405120
+2026-12-15T13:08:29.5865943Z Uploaded bytes 1182793728
+2026-12-15T13:08:29.7960982Z Uploaded bytes 1191182336
+2026-12-15T13:08:30.0341277Z Uploaded bytes 1199570944
+2026-12-15T13:08:30.2643142Z Uploaded bytes 1207959552
+2026-12-15T13:08:30.5473865Z Uploaded bytes 1216348160
+2026-12-15T13:08:30.7276288Z Uploaded bytes 1224736768
+2026-12-15T13:08:31.0718055Z Uploaded bytes 1233125376
+2026-12-15T13:08:31.1986064Z Uploaded bytes 1241513984
+2026-12-15T13:08:31.4608344Z Uploaded bytes 1249902592
+2026-12-15T13:08:31.6824932Z Uploaded bytes 1258291200
+2026-12-15T13:08:31.9619014Z Uploaded bytes 1266679808
+2026-12-15T13:08:32.1939425Z Uploaded bytes 1275068416
+2026-12-15T13:08:32.4850064Z Uploaded bytes 1283457024
+2026-12-15T13:08:32.7125372Z Uploaded bytes 1291845632
+2026-12-15T13:08:32.9444583Z Uploaded bytes 1300234240
+2026-12-15T13:08:33.2306559Z Uploaded bytes 1308622848
+2026-12-15T13:08:33.4117549Z Uploaded bytes 1317011456
+2026-12-15T13:08:33.6494168Z Uploaded bytes 1325400064
+2026-12-15T13:08:33.8444574Z Uploaded bytes 1333788672
+2026-12-15T13:08:34.1978367Z Uploaded bytes 1342177280
+2026-12-15T13:08:34.3531323Z Uploaded bytes 1350565888
+2026-12-15T13:08:34.6301354Z Uploaded bytes 1358954496
+2026-12-15T13:08:34.8378762Z Uploaded bytes 1367343104
+2026-12-15T13:08:35.1343989Z Uploaded bytes 1375731712
+2026-12-15T13:08:35.2943917Z Uploaded bytes 1384120320
+2026-12-15T13:08:35.5480412Z Uploaded bytes 1392508928
+2026-12-15T13:08:35.7992126Z Uploaded bytes 1400897536
+2026-12-15T13:08:36.0179758Z Uploaded bytes 1409286144
+2026-12-15T13:08:36.2380055Z Uploaded bytes 1417674752
+2026-12-15T13:08:36.5441376Z Uploaded bytes 1426063360
+2026-12-15T13:08:36.8160094Z Uploaded bytes 1434451968
+2026-12-15T13:08:37.0306099Z Uploaded bytes 1442840576
+2026-12-15T13:08:37.2418991Z Uploaded bytes 1451229184
+2026-12-15T13:08:37.8260291Z Uploaded bytes 1459617792
+2026-12-15T13:08:38.1868749Z Uploaded bytes 1468006400
+2026-12-15T13:08:38.6335779Z Uploaded bytes 1476395008
+2026-12-15T13:08:38.6839599Z Uploaded bytes 1476710095
+2026-12-15T13:08:38.7060653Z Finished uploading artifact content to blob storage!
+2026-12-15T13:08:38.7063927Z SHA256 digest of uploaded artifact zip is 8be82e37231a93b0a4f8097b1ca72f529ffa455fe57f75b31cbba4414bc6b117
+2026-12-15T13:08:38.7066236Z Finalizing artifact upload
+2026-12-15T13:08:39.0998357Z Artifact oneowner-candidate-49542057767.zip successfully finalized. Artifact ID 16882728125
+2026-12-15T13:08:39.1000415Z Artifact oneowner-candidate-49542057767 has been successfully uploaded! Final size is 1476710095 bytes. Artifact ID is 16882728125
+2026-12-15T13:08:39.1007484Z Artifact download URL: https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB/actions/runs/49542057767/artifacts/16882728125
+2026-12-15T13:08:39.1291263Z Post job cleanup.
+2026-12-15T13:08:39.2207997Z [command]/usr/bin/git version
+2026-12-15T13:08:39.2262982Z git version 2.56.1
+2026-12-15T13:08:39.2310639Z Temporarily overriding HOME='/home/runner/work/_temp/b72bd900-2283-4eb5-8f37-bb5988b76add' before making global git config changes
+2026-12-15T13:08:39.2311954Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T13:08:39.2317869Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/engine
+2026-12-15T13:08:39.2369972Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T13:08:39.2416802Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T13:08:39.2970546Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T13:08:39.3004018Z http.https://github.com/.extraheader
+2026-12-15T13:08:39.3019899Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-15T13:08:39.3064407Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T13:08:39.3560229Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T13:08:39.3600972Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T13:08:39.4237101Z Post job cleanup.
+2026-12-15T13:08:39.5153835Z [command]/usr/bin/git version
+2026-12-15T13:08:39.5210836Z git version 2.56.1
+2026-12-15T13:08:39.5250786Z Temporarily overriding HOME='/home/runner/work/_temp/237ab5cb-0cc5-4f08-86a5-30d8b41a88eb' before making global git config changes
+2026-12-15T13:08:39.5252376Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T13:08:39.5258213Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OneOwner-powered-by-MPLPB/OneOwner-powered-by-MPLPB/product
+2026-12-15T13:08:39.5305940Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T13:08:39.5350505Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T13:08:39.5698242Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T13:08:39.5738896Z http.https://github.com/.extraheader
+2026-12-15T13:08:39.5753779Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-15T13:08:39.5801412Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T13:08:39.6154376Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T13:08:39.6195615Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T13:08:39.6638123Z Cleaning up orphan processes
+2026-12-15T13:08:39.7068291Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

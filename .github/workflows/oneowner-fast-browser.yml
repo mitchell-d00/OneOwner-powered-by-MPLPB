@@ -7,6 +7,8 @@ on:
       - 'oneowner/**'
       - 'upstream.lock.json'
       - 'scripts/build_oneowner.py'
+      - 'scripts/check_engine_overlay.py'
+      - 'scripts/refresh_product_overlay.py'
       - 'tests/browser_*.py'
       - 'tests/synthetic_user_oneowner.py'
       - '.github/workflows/oneowner-fast-browser.yml'
@@ -40,6 +42,8 @@ jobs:
           repository: mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages
           ref: ${{ steps.pin.outputs.commit }}
           path: engine
+      - name: Check native-managed HTML boundaries before building
+        run: python product/scripts/check_engine_overlay.py --engine engine --output "$RUNNER_TEMP/oneowner-fast/overlay.json"
       - name: Build the actual reviewed engine and current product controls
         run: |
           curl --fail --location --retry 2 https://github.com/pyodide/pyodide/releases/download/314.0.7/pyodide-core-314.0.7.tar.bz2 --output "$RUNNER_TEMP/core.tar.bz2"

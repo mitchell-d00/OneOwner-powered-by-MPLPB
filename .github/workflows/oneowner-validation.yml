@@ -66,6 +66,8 @@ jobs:
         run: |
           test "$(git -C engine rev-parse HEAD)" = "$(python -c "import json;print(json.load(open('product/upstream.lock.json'))['commit'])")"
           test -z "$(git -C engine diff --name-only HEAD)"
+      - name: Check product layout with the original native embedding oracle
+        run: python product/scripts/check_engine_overlay.py --engine engine --output "$RUNNER_TEMP/oneowner-overlay/report.json"
       - name: Run full original Python, validation and kill-test suites
         working-directory: engine
         run: |
@@ -209,6 +211,7 @@ jobs:
             ${{ runner.temp }}/oneowner-hub-negative/
             ${{ runner.temp }}/oneowner-busy-controls/
             ${{ runner.temp }}/oneowner-current-product/
+            ${{ runner.temp }}/oneowner-overlay/
           if-no-files-found: warn
           retention-days: 30
 
