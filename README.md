@@ -11,7 +11,7 @@ OneOwner has its own application and deployment. The current-engine candidate is
 - **OneOwner product repository:** https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB
 - **OneOwner independent website (after successful deployment):** https://mitchell-d00.github.io/OneOwner-powered-by-MPLPB/
 - **Unchanged MPLPB research application:** https://mitchell-d00.github.io/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages/
-- **Pinned engine revision:** `878341967a86c9cc7d46718d821c7f752886c57c`
+- **Pinned engine revision:** `1eeddca4a0e1a5f7d2323e93f6dbff2da0069bff`
 
 The two websites do not redirect to each other and use separate GitHub Pages deployments. OneOwner's build consumes a **read-only, hash-pinned checkout** of the research engine; it **does not commit to or deploy the research repository**.
 
@@ -135,7 +135,7 @@ Build only from the reviewed commit:
 ```bash
 git clone https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB.git
 git clone https://github.com/mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages.git combined-engine
-git -C combined-engine checkout 878341967a86c9cc7d46718d821c7f752886c57c
+git -C combined-engine checkout 1eeddca4a0e1a5f7d2323e93f6dbff2da0069bff
 (cd combined-engine && python3 -m unittest discover -s tests -q)
 (cd combined-engine && python3 tools/build_browser_runtime.py)
 python3 scripts/build_oneowner.py --engine combined-engine \
@@ -174,4 +174,4 @@ Original project material is available under the [MIT License](LICENSE). Third-p
 
 ## Startup recovery
 
-If the ledger cannot start, OneOwner shows a terminal blocked state and a safe **Retry startup** action. It distinguishes full/denied storage, another app tab holding the shared save, and a bounded startup wait. [Keep saved data while recovering startup](docs/STARTUP_RECOVERY.md). No native engine or storage guard is bypassed.
+Native ledger failure shows a terminal blocked state and safe **Retry startup**. Interface localStorage is checked separately: its failure gives a persistent warning about settings, conversation indexes and Hub persistence while the ledger still has to pass its real IndexedDB restore/write checks. A quota exception alone is not proof of a full device. [Keep saved data while recovering startup](docs/STARTUP_RECOVERY.md). No native engine or storage guard is bypassed.

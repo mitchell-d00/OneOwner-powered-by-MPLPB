@@ -45,6 +45,8 @@ does not pretend to implement that absent engine API.
 
 ## Hub workflow storage
 
+Browser startup treats interface localStorage and native IndexedDB as separate stores. The reviewed canonical transport still requires native restore/write verification. A failed interface store is disclosed persistently, including the limits on Hub records and conversation indexes; native transcripts do not make failed Hub/index writes successful. See [startup recovery](STARTUP_RECOVERY.md). The exact transport/engine revision is locked in `upstream.lock.json` and must pass compatibility qualification before release.
+
 `hub.js` stores collection-local instance records, explicit parent handoffs,
 literal user excerpts and editable notes/tasks/decisions. Native replies are stored
 as references, then reconstructed from verified native history. Product replies
@@ -61,6 +63,10 @@ synthetic evaluation.
 
 ## Current-engine integration and public product API
 
-The reviewed candidate pins Combined MPLPB at `878341967a86c9cc7d46718d821c7f752886c57c`. `window.OneOwner` v1 delegates native actions through the existing adapter. Source-collection export and restore invoke original native validation; no parallel backup writer is added. The selected-source AI packet rereads exactly one page under the native external-delivery profile and remains inspection-only with empty permissions. Hub working-note handoffs remain distinct.
+The reviewed candidate pins Combined MPLPB at `1eeddca4a0e1a5f7d2323e93f6dbff2da0069bff`. `window.OneOwner` v1 delegates native actions through the existing adapter. Source-collection export and restore invoke original native validation; no parallel backup writer is added. The selected-source AI packet rereads exactly one page under the native external-delivery profile and remains inspection-only with empty permissions. Hub working-note handoffs remain distinct.
 
 The update controller reads only the public GitHub repository revision. It has no source/text payload or credentials and never loads remote executable code. Polling is initially off and visibility-bound. The API and ordinary chat-client guide are documented in [API](API.md).
+
+## Browser storage-boundary candidate · 23 December 2026
+
+The new pin includes the canonical storage-boundary correction and the earlier opt-in Argus effort integration. Standard remains the default; the ownership reader, eligibility rules and native ledger implementation are not replaced by OneOwner. The previous immutable8783419 dependency and its dated evidence remain historical records. This new source must pass full compatibility/archive/browser qualification before release.
