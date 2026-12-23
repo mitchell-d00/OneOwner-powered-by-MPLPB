@@ -51,6 +51,10 @@ jobs:
           python product/scripts/build_oneowner.py --engine engine --standalone engine/dist/MPLPB_Browser.html --output "$RUNNER_TEMP/OneOwner.html"
       - name: Install browser test runner
         run: python -m pip install 'playwright==1.58.0'
+      - name: Check blocked storage and safe startup retry
+        run: >-
+          python product/tests/browser_startup_oneowner.py --html "$RUNNER_TEMP/OneOwner.html"
+          --browser-executable "$(command -v google-chrome)" --output "$RUNNER_TEMP/oneowner-fast/startup.json"
       - name: Check current native-chat session handling
         run: >-
           python product/tests/browser_chat_oneowner.py --html "$RUNNER_TEMP/OneOwner.html"

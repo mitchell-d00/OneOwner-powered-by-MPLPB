@@ -132,6 +132,10 @@ jobs:
           python product/tests/browser_chat_busy_controls.py
           --browser-executable "$(command -v google-chrome)"
           --output "$RUNNER_TEMP/oneowner-busy-controls/report.json"
+      - name: Check startup failure and retry from the extracted product
+        run: >-
+          python product/tests/browser_startup_oneowner.py --html extracted/OneOwner.html
+          --browser-executable "$(command -v google-chrome)" --output "$RUNNER_TEMP/oneowner-browser/startup.json"
       - name: Run independent OneOwner website journey from extracted archive
         run: >-
           python product/tests/browser_oneowner.py
