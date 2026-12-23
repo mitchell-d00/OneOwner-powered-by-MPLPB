@@ -171,3 +171,7 @@ Combined MPLPB copyright, source licenses, and the original third-party attribut
 ## License
 
 Original project material is available under the [MIT License](LICENSE). Third-party material retains its own notices. See [license scope and retained grants](LICENSE_SCOPE.md).
+
+## Startup recovery
+
+If the ledger cannot start, OneOwner shows a terminal blocked state and a safe **Retry startup** action. It distinguishes full/denied storage, another app tab holding the shared save, and a bounded startup wait. [Keep saved data while recovering startup](docs/STARTUP_RECOVERY.md). No native engine or storage guard is bypassed.

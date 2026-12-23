@@ -2345,6 +2345,34 @@ startBrowserRuntime();
 
 window.OneOwnerConfig={"catalog": "https://nabu-observation-index.games-inc-5395.chatgpt.site/", "product": "OneOwner", "upstream": {"commit": "878341967a86c9cc7d46718d821c7f752886c57c", "repository": "mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages"}};
 
+/* oneowner-startup: CSP compatible */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.OneOwnerStartup=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  const protect='Do not clear this site’s browser data: it can erase saved pages and chats.';
+  function explain(error,getStorage){
+    const original=String(error&&error.message||error),name=String(error&&error.name||'');
+    if(/already open|another.*tab/i.test(original))return {reason:'writer-busy',title:'Another app tab is using this ledger',message:original,help:'MPLPB and OneOwner share one saved ledger on this origin. Close the other app tab, then retry here. '+protect};
+    if(/two minutes|startup.*finish|startup.*timed out/i.test(original))return {reason:'timeout',title:'Ledger startup timed out',message:original,help:'Close other MPLPB or OneOwner tabs and retry. '+protect};
+    let cause=name;
+    if(/storage/i.test(original)&&!(/storage is full/i.test(original)||/Quota/i.test(name))){
+      const key='oneowner-startup-probe-'+Date.now()+'-'+Math.random();let store,written=false;
+      try{store=getStorage();store.setItem(key,'1');written=true;if(store.getItem(key)!=='1')throw Error('Storage check was not retained');cause='available';}
+      catch(e){cause=String(e&&e.name||'Error');}
+      finally{if(written)try{store.removeItem(key);}catch(_){}}
+    }
+    if(/Quota/i.test(cause)||/storage is full/i.test(original))return {reason:'storage-full',title:'Browser storage is full',message:original,help:'Free space without deleting this site’s saved data, then retry. '+protect};
+    if(cause==='SecurityError'||cause==='NotAllowedError')return {reason:'storage-denied',title:'This browser denied site storage',message:original,help:'Open a regular tab with storage allowed for this site, then retry. '+protect};
+    if(/storage/i.test(original))return {reason:'storage-check',title:'Browser storage check failed',message:original,help:(cause==='available'?'Storage responds now. Close other app tabs and retry. ':'Check this site’s storage permissions or available space, then retry. ')+protect};
+    return {reason:'runtime',title:'Ledger unavailable',message:original,help:'The verified runtime must start before pages or answers are available. Retry startup. '+protect};
+  }
+  function waitReady(start,options={}){
+    const schedule=options.setTimeout||setTimeout,cancel=options.clearTimeout||clearTimeout;
+    let timer;
+    return Promise.race([Promise.resolve().then(start),new Promise((_,reject)=>{timer=schedule(()=>reject(Error('Ledger startup did not finish within two minutes. Retry startup without clearing saved data.')),options.timeoutMs||120000);})]).finally(()=>cancel(timer));
+  }
+  return {explain,waitReady};
+});
+
 /* oneowner-app: CSP compatible */
 /* OneOwner's independent, local-first product page.
    Presentation and user actions only; all ledger authority stays in window.MPLPB. */
@@ -3067,7 +3095,7 @@ window.OneOwnerConfig={"catalog": "https://nabu-observation-index.games-inc-5395
       try {
         if (!window.OneOwnerAdapter || !window.MPLPB) throw Error('The embedded MPLPB engine is unavailable. No fallback reader exists.');
         api = window.OneOwnerAdapter.create(window.MPLPB, window.OneOwnerSourceCapture);
-        await api.ready();
+        await window.OneOwnerStartup.waitReady(()=>api.ready());
         updateController=window.OneOwnerUpdates.create(window.OneOwnerConfig,{fetch:window.fetch.bind(window),storage:storage(),onChange:updateStatus});
         window.OneOwner=window.OneOwnerPublicAPI.create(api,updateController,window.OneOwnerConfig);
         const poll=()=>{if(updateController.snapshot().watch&&!document.hidden)updateController.check();};
@@ -3077,9 +3105,16 @@ window.OneOwnerConfig={"catalog": "https://nabu-observation-index.games-inc-5395
         setNotice('Ready. Questions and pages are handled locally by Combined MPLPB.', 'ok');
       } catch (error) {
         clear($('oo-screen'));
-        top($('oo-screen'), 'Startup blocked', 'Ledger unavailable', 'The verified MPLPB runtime must start before OneOwner can read or create pages.');
-        paragraph($('oo-screen'), String(error && error.message || error), 'oo-refusal-copy');
-        setNotice('Startup failed; no answer operation is available.', 'error');
+        $('oo-collection-name').textContent='Startup blocked';
+        $('oo-corpus').disabled=true;
+        const failure=window.OneOwnerStartup.explain(error,()=>window.localStorage);
+        top($('oo-screen'), 'Startup blocked', failure.title, 'The verified MPLPB runtime must start before OneOwner can read or create pages.');
+        paragraph($('oo-screen'), failure.reason.startsWith('storage') ? 'Browser storage must be available before this ledger can open. Startup stopped to protect saved work.' : failure.message, 'oo-refusal-copy');
+        const technical=make('details');technical.appendChild(make('summary','','Technical startup detail'));
+        technical.appendChild(make('pre','oo-raw',String(error&&error.message||error)));$('oo-screen').appendChild(technical);
+        paragraph($('oo-screen'), failure.help);
+        $('oo-screen').appendChild(button('Retry startup',()=>window.location.reload(),'oo-btn oo-btn-primary','oo-startup-retry'));
+        setNotice('Startup blocked. No answer operation is available.', 'error');
       }
     })();
   }

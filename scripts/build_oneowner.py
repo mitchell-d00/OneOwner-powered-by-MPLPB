@@ -51,9 +51,11 @@ def overlay(html):
     settings = (ROOT / 'oneowner/settings.js').read_text(encoding='utf-8')
     updates = (ROOT / 'oneowner/updates.js').read_text(encoding='utf-8')
     public_api = (ROOT / 'oneowner/public-api.js').read_text(encoding='utf-8')
+    startup = (ROOT / 'oneowner/startup.js').read_text(encoding='utf-8')
     app = (ROOT / 'oneowner/app.js').read_text(encoding='utf-8')
     if any('</script' in x.lower() for x in (adapter, capture, discovery, hub, hub_view, chat, learn, settings, updates, public_api, app)) or '</style' in css.lower():
         raise ValueError('Overlay source contains an unsafe inline-tag terminator')
+    if '</script' in startup.lower(): raise ValueError('Unsafe startup module terminator')
     output = html.replace('</head>', TAG + '\n<style id="oneowner-style">\n' + css + '\n</style>\n</head>')
     # The upstream desktop HTTP/UI tests and CSP expect exactly one inline
     # engine script. Keep that structure; add product controls inside the
@@ -83,6 +85,7 @@ def overlay(html):
                  '\n/* oneowner-updates: CSP compatible */\n' + updates +
                  '\n/* oneowner-public-api: CSP compatible */\n' + public_api +
                  '\nwindow.OneOwnerConfig=' + json.dumps({'product': 'OneOwner', 'upstream': {'repository': LOCK['repository'], 'commit': LOCK['commit']}, 'catalog': 'https://nabu-observation-index.games-inc-5395.chatgpt.site/'}, sort_keys=True).replace('<', '\\u003c') + ';\n' +
+                 '\n/* oneowner-startup: CSP compatible */\n' + startup +
                  '\n/* oneowner-app: CSP compatible */\n' + app + '\n' + CONTROLS_END)
     output = output[:close] + extension + output[close:]
     output = output.replace('<title>MPLPB · The Local Ledger</title>',

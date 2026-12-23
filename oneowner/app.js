@@ -719,7 +719,7 @@
       try {
         if (!window.OneOwnerAdapter || !window.MPLPB) throw Error('The embedded MPLPB engine is unavailable. No fallback reader exists.');
         api = window.OneOwnerAdapter.create(window.MPLPB, window.OneOwnerSourceCapture);
-        await api.ready();
+        await window.OneOwnerStartup.waitReady(()=>api.ready());
         updateController=window.OneOwnerUpdates.create(window.OneOwnerConfig,{fetch:window.fetch.bind(window),storage:storage(),onChange:updateStatus});
         window.OneOwner=window.OneOwnerPublicAPI.create(api,updateController,window.OneOwnerConfig);
         const poll=()=>{if(updateController.snapshot().watch&&!document.hidden)updateController.check();};
@@ -729,9 +729,16 @@
         setNotice('Ready. Questions and pages are handled locally by Combined MPLPB.', 'ok');
       } catch (error) {
         clear($('oo-screen'));
-        top($('oo-screen'), 'Startup blocked', 'Ledger unavailable', 'The verified MPLPB runtime must start before OneOwner can read or create pages.');
-        paragraph($('oo-screen'), String(error && error.message || error), 'oo-refusal-copy');
-        setNotice('Startup failed; no answer operation is available.', 'error');
+        $('oo-collection-name').textContent='Startup blocked';
+        $('oo-corpus').disabled=true;
+        const failure=window.OneOwnerStartup.explain(error,()=>window.localStorage);
+        top($('oo-screen'), 'Startup blocked', failure.title, 'The verified MPLPB runtime must start before OneOwner can read or create pages.');
+        paragraph($('oo-screen'), failure.reason.startsWith('storage') ? 'Browser storage must be available before this ledger can open. Startup stopped to protect saved work.' : failure.message, 'oo-refusal-copy');
+        const technical=make('details');technical.appendChild(make('summary','','Technical startup detail'));
+        technical.appendChild(make('pre','oo-raw',String(error&&error.message||error)));$('oo-screen').appendChild(technical);
+        paragraph($('oo-screen'), failure.help);
+        $('oo-screen').appendChild(button('Retry startup',()=>window.location.reload(),'oo-btn oo-btn-primary','oo-startup-retry'));
+        setNotice('Startup blocked. No answer operation is available.', 'error');
       }
     })();
   }
