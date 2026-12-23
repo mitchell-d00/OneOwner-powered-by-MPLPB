@@ -1,0 +1,39 @@
+name: OneOwner WebKit storage boundary
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  product-webkit-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Freeze and extract the exact tracked product
+        run: |
+          git archive --format=tar HEAD -o "$RUNNER_TEMP/product.tar"
+          mkdir "$RUNNER_TEMP/product"
+          tar -xf "$RUNNER_TEMP/product.tar" -C "$RUNNER_TEMP/product"
+      - name: Install the pinned test tool and supported WebKit dependencies
+        run: |
+          python -m pip install 'playwright==1.58.0'
+          sudo -n true
+          python -m playwright install --with-deps webkit
+      - name: Check the packaged product storage boundary and Chat warnings
+        run: |
+          cd "$RUNNER_TEMP/product"
+          python tests/browser_startup_oneowner.py --engine webkit --html index.html --output "$RUNNER_TEMP/oneowner-webkit-storage.json"
+      - name: Preserve the actual result including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oneowner-webkit-storage-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/oneowner-webkit-storage.json
+          if-no-files-found: warn

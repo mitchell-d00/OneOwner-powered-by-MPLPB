@@ -5,7 +5,7 @@
   "entry": "https://mitchell-d00.github.io/OneOwner-powered-by-MPLPB/",
   "upstream": {
     "repository": "mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages",
-    "commit": "878341967a86c9cc7d46718d821c7f752886c57c"
+    "commit": "1eeddca4a0e1a5f7d2323e93f6dbff2da0069bff"
   },
   "browser_object": "window.OneOwner",
   "documentation": "https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB/blob/main/docs/API.md",

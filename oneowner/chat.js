@@ -58,7 +58,8 @@
     const index = readIndex();
     const pool = () => Array.isArray(index[collection]) ? index[collection] : [];
     let session = null, messages = [], busy = false, generation = 0, notes = [], guide = null, alive = true;
-    let savedDrafts=discovery.drafts(localStorage,collection);
+    let savedDrafts=[];
+    try{savedDrafts=discovery.drafts(localStorage,collection);}catch(_){/* Native chat remains available; the persistent storage warning discloses index/draft limits. */}
     let hubStore=null,instanceId=null,hubError='',pendingHandoff=null;
     try{
       hubStore=globalThis.OneOwnerHub.create(localStorage,collection);

@@ -698,6 +698,7 @@
     select.addEventListener('change', () => {corpus = select.value; latestAnswer = null; navRender(); render(); if(screen==='library') action(loadPages); if(screen==='history') action(loadHistory);});
     selection.appendChild(select); head.appendChild(selection);
     main.appendChild(head);
+    const storageWarning=make('aside','oo-card');storageWarning.id='oo-interface-storage';storageWarning.hidden=true;storageWarning.setAttribute('role','status');main.appendChild(storageWarning);
     const content = make('main', 'oo-content'); content.id = 'oo-screen';
     content.setAttribute('tabindex', '-1'); main.appendChild(content);
     const bottom = make('footer', 'oo-bottom');
@@ -720,6 +721,9 @@
         if (!window.OneOwnerAdapter || !window.MPLPB) throw Error('The embedded MPLPB engine is unavailable. No fallback reader exists.');
         api = window.OneOwnerAdapter.create(window.MPLPB, window.OneOwnerSourceCapture);
         await window.OneOwnerStartup.waitReady(()=>api.ready());
+        const storageStatus=window.MPLPBBrowserStorage?.status();
+        const storageMessage=window.OneOwnerStartup.interfaceWarning(storageStatus);
+        if(storageMessage){$('oo-interface-storage').textContent=storageMessage;$('oo-interface-storage').hidden=false;}
         updateController=window.OneOwnerUpdates.create(window.OneOwnerConfig,{fetch:window.fetch.bind(window),storage:storage(),onChange:updateStatus});
         window.OneOwner=window.OneOwnerPublicAPI.create(api,updateController,window.OneOwnerConfig);
         const poll=()=>{if(updateController.snapshot().watch&&!document.hidden)updateController.check();};
@@ -731,11 +735,13 @@
         clear($('oo-screen'));
         $('oo-collection-name').textContent='Startup blocked';
         $('oo-corpus').disabled=true;
-        const failure=window.OneOwnerStartup.explain(error,()=>window.localStorage);
+        const nativeStatus=window.MPLPBBrowserStorage?.status();
+        const failure=window.OneOwnerStartup.explain(error,()=>window.localStorage,nativeStatus);
         top($('oo-screen'), 'Startup blocked', failure.title, 'The verified MPLPB runtime must start before OneOwner can read or create pages.');
         paragraph($('oo-screen'), failure.reason.startsWith('storage') ? 'Browser storage must be available before this ledger can open. Startup stopped to protect saved work.' : failure.message, 'oo-refusal-copy');
         const technical=make('details');technical.appendChild(make('summary','','Technical startup detail'));
         technical.appendChild(make('pre','oo-raw',String(error&&error.message||error)));$('oo-screen').appendChild(technical);
+        if(nativeStatus)technical.appendChild(make('pre','oo-raw',JSON.stringify({engine:window.OneOwnerConfig?.upstream?.commit,...nativeStatus},null,2)));
         paragraph($('oo-screen'), failure.help);
         $('oo-screen').appendChild(button('Retry startup',()=>window.location.reload(),'oo-btn oo-btn-primary','oo-startup-retry'));
         setNotice('Startup blocked. No answer operation is available.', 'error');

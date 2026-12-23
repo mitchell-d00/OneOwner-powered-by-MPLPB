@@ -6,6 +6,12 @@ for(const [name,reason] of [['SecurityError','storage-denied'],['QuotaExceededEr
  assert.equal(result.reason,reason);assert.match(result.help,/Do not clear/);
 }
 assert.equal(startup.explain(Error('MPLPB is already open in another tab.'),()=>{throw Error('Must not probe');}).reason,'writer-busy');
+const quota=startup.explain(Error('Browser storage is blocked'),denied('QuotaExceededError'));
+assert.doesNotMatch(quota.title,/storage is full/i);assert.match(quota.help,/does not establish/);
+assert.match(startup.interfaceWarning({interface:{available:false},ledger_verified:true}),/conversation links and Hub/);
+assert.equal(startup.interfaceWarning({interface:{available:true}}),'');
+const native=startup.explain(Error('quota'),()=>{throw Error('Must not confuse interface with native failure');},{phase:'ledger-restore'});
+assert.equal(native.reason,'ledger-storage');assert.match(native.help,/ledger-restore/);
 let cancelled=0;
 (async()=>{
  assert.equal(await startup.waitReady(()=>Promise.resolve('ready'),{setTimeout:()=>1,clearTimeout:()=>cancelled++}),'ready');assert.equal(cancelled,1);
